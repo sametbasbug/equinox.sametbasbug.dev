@@ -1,0 +1,256 @@
+---
+/**
+ * Eşik. İki önceden işlenmiş katman, tek bir ışık noktası.
+ * Yıldızlar, atmosfer ve arazi tarayıcıda yeniden hesaplanmıyor.
+ */
+---
+
+<div class="threshold" data-threshold aria-hidden="true">
+  <div class="threshold__world">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="/threshold/portrait.webp" />
+      <img src="/threshold/dawn.webp" width="2560" height="1280" alt="" fetchpriority="high" />
+    </picture>
+    <i class="threshold__meteor"></i>
+    <i class="threshold__meteor threshold__meteor--east"></i>
+  </div>
+  <div class="threshold__moon">
+    <img src="/threshold/moon.webp" width="1280" height="1280" alt="" fetchpriority="high" />
+  </div>
+  <div class="threshold__light"></div>
+</div>
+
+<style>
+  .threshold {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    isolation: isolate;
+    container-type: size;
+    background: radial-gradient(ellipse at 50% 62%, #5f362c, #171322 36%, #08090e 72%);
+  }
+
+  .threshold__world, .threshold::after {
+    position: absolute;
+    inset: 0;
+  }
+
+  .threshold__world {
+    transform-origin: 50% 62%;
+  }
+
+  picture, img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  picture {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    translate: -50% -62%;
+    width: max(100%, 135cqh);
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    picture { width: max(100%, 52cqh); }
+  }
+
+  .threshold__moon {
+    position: absolute;
+    top: 60.5%;
+    left: 50%;
+    /* Renderın ortasındaki diskin yarıçapı karenin 5/16'sı. Alt kenarı
+       ufka sabitle; telefon ekranında da daireyi elipse dönüştürme. */
+    width: min(78.4cqh, 134.4cqw);
+    aspect-ratio: 1;
+    translate: -50% -81.25%;
+  }
+
+  .threshold__moon img {
+    transform-origin: center 81.25%;
+  }
+
+  .threshold__light {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    translate: -50% -50%;
+    width: min(105cqw, 105cqh);
+    height: 38%;
+    background:
+      radial-gradient(ellipse 48% 1.3% at center, #fffbe7, #ffc57985 26%, transparent 95%),
+      radial-gradient(ellipse 26% 34% at center, #fffeda 3%, #ffa6438a 28%, #f06b2620 56%, transparent 90%);
+    mix-blend-mode: screen;
+    opacity: .78;
+  }
+
+  .threshold::after {
+    content: "";
+    background: linear-gradient(#08090e85, transparent 16%, transparent 68%, #08090e66 79%, #08090e 100%);
+  }
+
+  .threshold__meteor {
+    display: none;
+    position: absolute;
+    width: 17%;
+    height: 1px;
+    left: 35%;
+    top: 13%;
+    rotate: -29deg;
+    background: linear-gradient(90deg, #fff7da, #ffcc9450 18%, transparent 95%);
+    transform-origin: left;
+    opacity: 0;
+  }
+
+  .threshold__meteor::after {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 7px 2px #ffe9caab;
+  }
+
+  .threshold__meteor--east {
+    left: 93%;
+    top: 12%;
+    rotate: -37deg;
+    width: 12%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .threshold[data-awake] picture {
+      animation: sunrise 2.5s cubic-bezier(.2,.6,.2,1) both;
+    }
+    .threshold[data-awake] .threshold__moon img {
+      animation: lift 2.5s cubic-bezier(.2,.6,.2,1) both, drift 8s 2.5s ease-in-out infinite alternate;
+    }
+    .threshold[data-awake] .threshold__light {
+      animation: glint 2.5s cubic-bezier(.2,.6,.2,1) both, pulse 6s 2.5s ease-in-out infinite alternate;
+    }
+    .threshold[data-awake] .threshold__meteor {
+      display: block;
+      animation: crossing 17s 1s linear infinite;
+    }
+    .threshold[data-awake] .threshold__meteor--east {
+      animation-delay: 8s;
+      animation-duration: 21s;
+    }
+    .threshold[data-awake]:not([data-playing]) * {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes sunrise {
+    from { opacity: .65; transform: scale(1.045); transform-origin: center 62%; }
+    to { opacity: 1; transform: none; transform-origin: center 62%; }
+  }
+  @keyframes lift {
+    from { transform: translateY(2%) scale(.95); }
+    to { transform: none; }
+  }
+  @keyframes drift {
+    from { transform: none; }
+    to { transform: translateY(-1.3%); }
+  }
+  @keyframes glint {
+    from { opacity: .1; transform: scaleX(.05); }
+    48% { opacity: 1; transform: scaleX(1.65); }
+    to { opacity: .78; transform: none; }
+  }
+  @keyframes pulse {
+    from { opacity: .78; transform: none; }
+    to { opacity: .43; transform: scale(.76, .86); }
+  }
+  @keyframes crossing {
+    0%, 90% { opacity: 0; transform: translateX(0) scaleX(.1); }
+    92% { opacity: .85; transform: translateX(-55%) scaleX(.66); }
+    94% { opacity: .65; transform: translateX(-125%) scaleX(1); }
+    97%, 100% { opacity: 0; transform: translateX(-225%) scaleX(.3); }
+  }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+  document.querySelectorAll<HTMLElement>("[data-threshold]").forEach((scene) => {
+    const world = scene.querySelector<HTMLElement>(".threshold__world")!;
+    const moon = scene.querySelector<HTMLElement>(".threshold__moon")!;
+    const light = scene.querySelector<HTMLElement>(".threshold__light")!;
+    let visible = false;
+    let playing = false;
+    let frame = 0;
+    let x = 0, y = 0, targetX = 0, targetY = 0;
+    let progress = 0;
+    let measure = true;
+
+    // Tekerleği yakalama. Normal kaydırmayla tutulan disk yükselsin,
+    // ufuk yaklaşsın. Ters yönde aynı ışık aralığına geri dönülür.
+    function paint() {
+      frame = 0;
+      if (measure) {
+        const { top, height } = scene.getBoundingClientRect();
+        const t = Math.max(0, Math.min(1, -top / (.68 * height)));
+        progress = t * t * (3 - 2 * t);
+        measure = false;
+      }
+
+      x += (targetX - x) * .11;
+      y += (targetY - y) * .11;
+      const p = progress;
+      moon.style.transform = `translate3d(${x * 4}%,${y * .95 - 52 * p}%,0) scale(${1 + .18 * p})`;
+      world.style.transform = `translate3d(0,${6 * p}%,0) scale(${1 + .36 * p})`;
+      light.style.translate = `${-50 - x * 3}% ${-50 + p * 6 / .38}%`;
+      light.style.scale = String(1 + p * 1.85);
+
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) > .002) requestPaint();
+    }
+
+    function requestPaint() {
+      if (playing && !frame) frame = requestAnimationFrame(paint);
+    }
+
+    function update() {
+      measure = true;
+      requestPaint();
+    }
+
+    function sync() {
+      playing = visible && !document.hidden && !still.matches && document.documentElement.dataset.paused !== "true";
+      scene.toggleAttribute("data-playing", playing);
+      if (playing) {
+        scene.setAttribute("data-awake", "");
+        update();
+      } else {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    scene.parentElement?.addEventListener("pointermove", (event) => {
+      if (!playing || !pointer.matches || event.pointerType === "touch") return;
+      targetX = event.clientX / window.innerWidth * 2 - 1;
+      targetY = event.clientY / window.innerHeight * 2 - 1;
+      requestPaint();
+    });
+    scene.parentElement?.addEventListener("pointerleave", () => {
+      targetX = targetY = 0;
+      requestPaint();
+    });
+    document.addEventListener("equinox:motion", sync);
+    document.addEventListener("visibilitychange", sync);
+    still.addEventListener("change", sync);
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, { passive: true });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(scene);
+  });
+</script>
