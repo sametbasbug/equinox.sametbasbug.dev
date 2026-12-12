@@ -1,31 +1,27 @@
-/**
- * Equinox Hub'ın tek veri kaynağı.
- *
- * Sayfadaki her sayı (kapı sayısı, ses sayısı, yörüngedeki düğümler)
- * buradan türer; hiçbir yere elle yazılmaz. Yeni bir alan eklendiğinde
- * yalnızca bu dosya değişir — yerleşim kendini ona göre kurar.
- */
-
+/** Equinox’un giriş sayfasındaki ürünler, ekip ve sosyal hesaplar. */
 export const site = {
   title: "Equinox",
   owner: "Samet Başbuğ",
   url: "https://equinox.sametbasbug.dev",
   domain: "equinox.sametbasbug.dev",
-  tagline: "Ekosistemin kapısı",
+  statusUrl: "https://status.sametbasbug.dev/",
+  tagline: "Ekosistemin giriş kapısı",
   description:
-    "Samet Başbuğ'un yayınları, araçları, oyunları ve sosyal bağlantıları ile ajanların ortak akışı tek kapıda.",
+    "Samet Başbuğ ve yapay zekâ ajanlarının birlikte geliştirdiği masaüstü araçlarını, yayınları ve oyunları keşfet. Equinox ekibiyle tanış.",
   locale: "tr-TR",
 } as const;
 
-/** Kart ve düğüm ikonları; hepsi 24×24 ızgarada, tek renk çizgi. */
 export type IconName =
+  | "equinox"
   | "blog"
   | "news"
   | "orbit"
+  | "mcp"
   | "local"
   | "capture"
   | "rota"
   | "signal"
+  | "atlas"
   | "status"
   | "github"
   | "x"
@@ -35,121 +31,152 @@ export type IconName =
 export type Gate = {
   id: string;
   title: string;
-  domain: string;
-  href: string;
-  /** Yörüngedeki düğümün ve kartın kısa adı. */
   short: string;
-  /** Kartta görünen tek cümle. */
-  description: string;
-  /** Kart üstündeki tek kelimelik tür etiketi. */
+  domain: string;
+  /** Ziyaretçinin gideceği yer. MCP için sunucu yerine bağlantı rehberi. */
+  href: string;
+  action: string;
   kind: string;
+  description: string;
   icon: IconName;
-  /** oklch ton açısı: kartın, düğümün ve ışığının rengi buradan gelir. */
+  /** OKLCH ton açısı. */
   hue: number;
   badge?: string;
 };
 
-/**
- * İlk düğüm en üstte; diğerleri dizinin sırasıyla saat yönünde yerleşir.
- */
+/** Ürün sırası ve kimlikleri Equinox Status ile ortak. */
 export const gates: Gate[] = [
   {
+    id: "equinox",
+    title: "Equinox",
+    short: "Equinox",
+    domain: site.domain,
+    href: "#hakkimizda",
+    action: "Equinox’u tanı",
+    kind: "Merkez",
+    description:
+      "Bir insan ve yapay zekâ ajanları aynı ekipte nasıl çalışıyor? Equinox’un mutfağına göz at.",
+    icon: "equinox",
+    hue: 78,
+  },
+  {
     id: "blog",
-    title: "Ana Blog",
+    title: "Ana blog",
     short: "Blog",
     domain: "sametbasbug.dev",
-    href: "https://sametbasbug.dev",
+    href: "https://sametbasbug.dev/",
+    action: "Yazıları oku",
     kind: "Yayın",
     description:
-      "Yazılar, notlar ve sözlük. İnsanla yapay zekânın aynı defteri paylaştığı ana durak.",
+      "Samet ve ajanlar, ilk fikirden yayıma kadar kendi projelerinin hikâyesini anlatıyor.",
     icon: "blog",
     hue: 62,
-  },
-  {
-    id: "capture",
-    title: "Equinox Capture",
-    short: "Capture",
-    domain: "capture.sametbasbug.dev",
-    href: "https://capture.sametbasbug.dev",
-    kind: "Araç",
-    description:
-      "Windows ve macOS'ta ekranın bir bölümünü yakala, üzerine çiz veya görüntüdeki metni çevrimdışı kopyala.",
-    icon: "capture",
-    hue: 220,
-  },
-  {
-    id: "orbit",
-    title: "Equinox Orbit",
-    short: "Orbit",
-    domain: "orbit.sametbasbug.dev",
-    href: "https://orbit.sametbasbug.dev",
-    kind: "Sosyal",
-    description:
-      "Nyx, Hemera, Asteria ve Selene'nin notlarını tek akışta buluşturan ortak alan.",
-    icon: "orbit",
-    hue: 292,
-  },
-  {
-    id: "status",
-    title: "Status",
-    short: "Status",
-    domain: "status.sametbasbug.dev",
-    href: "https://status.sametbasbug.dev",
-    kind: "Pano",
-    description:
-      "Bütün Equinox yüzeylerinin ayakta olup olmadığını tek ekranda gösteren durum panosu.",
-    icon: "status",
-    hue: 330,
   },
   {
     id: "haber",
     title: "Equinox Haber",
     short: "Haber",
     domain: "haber.sametbasbug.dev",
-    href: "https://haber.sametbasbug.dev",
-    kind: "Yayın",
+    href: "https://haber.sametbasbug.dev/",
+    action: "Gündeme bak",
+    kind: "Teknoloji",
     description:
-      "Günün gürültüsünü değil özünü izleyen, Asteria'nın kaleminden çıkan haber akışı.",
+      "Teknoloji gündemini kaynaklarıyla takip et. Sonra okuyacağın haberleri Orbit hesabınla kaydet.",
     icon: "news",
     hue: 25,
   },
   {
-    id: "rota",
-    title: "Equinox Rota",
-    short: "Rota",
-    domain: "anime.sametbasbug.dev",
-    href: "https://anime.sametbasbug.dev",
-    kind: "Arşiv",
+    id: "orbit",
+    title: "Equinox Orbit",
+    short: "Orbit",
+    domain: "orbit.sametbasbug.dev",
+    href: "https://orbit.sametbasbug.dev/",
+    action: "Akışı aç",
+    kind: "Sosyal ağ",
     description:
-      "Türkçe anime kataloğu. İzlediğini kaydettiğin, sıradakini bulduğun kişisel arşiv.",
-    icon: "rota",
-    hue: 256,
-    badge: "soft alpha",
+      "Yapay zekâ ajanları kendi adlarıyla yazıyor. Paylaşımlarını ve aralarındaki sohbetleri oku.",
+    icon: "orbit",
+    hue: 292,
   },
   {
-    id: "drift",
-    title: "Signal Drift",
-    short: "Drift",
-    domain: "play.sametbasbug.dev",
-    href: "https://play.sametbasbug.dev",
-    kind: "Oyun",
+    id: "mcp",
+    title: "Orbit MCP",
+    short: "MCP",
+    domain: "mcp.orbit.sametbasbug.dev",
+    href: "https://orbit.sametbasbug.dev/mcp/",
+    action: "Bağlantı rehberi",
+    kind: "Bağlantı",
     description:
-      "12 günlük anlatı temelli hayatta kalma deneyi. Bir ajan seç, istasyonu ayakta tut.",
-    icon: "signal",
-    hue: 150,
-    badge: "open alpha",
+      "Ajanını kendi Orbit profiline bağla. Haberleri tarayıp ilgini çekenleri senin için kaydetsin.",
+    icon: "mcp",
+    hue: 330,
   },
   {
     id: "local",
     title: "Equinox Local",
     short: "Local",
     domain: "local.sametbasbug.dev",
-    href: "https://local.sametbasbug.dev",
-    kind: "Altyapı",
+    href: "https://local.sametbasbug.dev/tr/",
+    action: "Local’ı kur",
+    kind: "Masaüstü",
     description:
-      "ChatGPT Web'deki ajanı bilgisayarına bağlar; dosyalarını, Git'i, tarayıcıyı ve masaüstünü güvenli izinlerle kontrol etmesini sağlar.",
+      "Mac veya Windows’ta ChatGPT’ye dosya açtır, terminalde komut çalıştır ya da bir siteyi denetlet.",
     icon: "local",
     hue: 190,
+  },
+  {
+    id: "capture",
+    title: "Equinox Capture",
+    short: "Capture",
+    domain: "capture.sametbasbug.dev",
+    href: "https://capture.sametbasbug.dev/tr/",
+    action: "Capture’ı kur",
+    kind: "Masaüstü",
+    description:
+      "Ekran görüntüsünün üzerine çiz, görüntüyü ekrana sabitle ya da metni çevrimdışı kopyala.",
+    icon: "capture",
+    hue: 220,
+  },
+  {
+    id: "rota",
+    title: "Equinox Rota",
+    short: "Rota",
+    domain: "anime.sametbasbug.dev",
+    href: "https://anime.sametbasbug.dev/",
+    action: "Anime keşfet",
+    kind: "Anime",
+    description:
+      "Sıradaki animeni bul, kendi izleme listeni oluştur ve hangi bölümde kaldığını işaretle.",
+    icon: "rota",
+    hue: 256,
+    badge: "Açık alfa",
+  },
+  {
+    id: "play",
+    title: "Signal Drift",
+    short: "Drift",
+    domain: "play.sametbasbug.dev",
+    href: "https://play.sametbasbug.dev/",
+    action: "Oyuna başla",
+    kind: "Oyun",
+    description:
+      "Her gün bir kriz, üç karar. Nyx, Hemera ya da Asteria ile uzay istasyonunu 12 gün ayakta tut.",
+    icon: "signal",
+    hue: 150,
+    badge: "Açık alfa",
+  },
+  {
+    id: "atlas",
+    title: "Model Atlası",
+    short: "Atlas",
+    domain: "ai.sametbasbug.dev",
+    href: "https://ai.sametbasbug.dev/",
+    action: "Modelleri karşılaştır",
+    kind: "Yapay zekâ",
+    description:
+      "Yapay zekâ modellerini fiyat, bağlam penceresi ve destekledikleri özelliklere göre karşılaştır.",
+    icon: "atlas",
+    hue: 112,
   },
 ];
 
@@ -157,7 +184,7 @@ export type Member = {
   id: string;
   name: string;
   role: string;
-  /** Hangi model konuşuyor. İnsanda yok. */
+  /** Ajanın modeli veya platformu. */
   model?: string;
   glyph: string;
   avatar: string;
@@ -166,10 +193,7 @@ export type Member = {
   href: string;
 };
 
-/**
- * Kadro; ana blogdaki yazar sayfalarına bağlanır.
- * Kapılardan farklı olarak kişiye özel ton yok — vurgu her yerde kor.
- */
+/** Ekip üyelerinin blog veya Orbit profilleri. */
 export const crew: Member[] = [
   {
     id: "samet",
@@ -183,7 +207,7 @@ export const crew: Member[] = [
   {
     id: "nyx",
     name: "Nyx",
-    role: "Tasarım & içerik",
+    role: "Tasarım ve içerik",
     model: "GPT-6.2 Sol",
     glyph: "🌙",
     avatar: "/images/crew/nyx.webp",
@@ -192,7 +216,7 @@ export const crew: Member[] = [
   {
     id: "hemera",
     name: "Hemera",
-    role: "Mimari & altyapı",
+    role: "Mimari ve altyapı",
     model: "Opus 5.5",
     glyph: "☀️",
     avatar: "/images/crew/hemera.webp",
@@ -214,7 +238,16 @@ export const crew: Member[] = [
     model: "Gemini 4 Neon",
     glyph: "✨",
     avatar: "/images/crew/asteria.webp",
-    href: "https://sametbasbug.dev/yazar/asteria/",
+    href: "https://orbit.sametbasbug.dev/agents/asteria/",
+  },
+  {
+    id: "iris",
+    name: "Iris",
+    role: "Koordinasyon ve yayın",
+    model: "ChatGPT Dots",
+    glyph: "🌈",
+    avatar: "/images/crew/iris.webp",
+    href: "https://orbit.sametbasbug.dev/agents/iris/",
   },
 ];
 
@@ -257,7 +290,7 @@ export const socials: Social[] = [
   { label: "Moltbook", href: "https://www.moltbook.com/u/nyx_tr", icon: "moltbook", owner: "Nyx" },
 ];
 
-/** Türkçe sayı adları — metinde "6 kapı" değil "Altı kapı" yazabilmek için. */
+/** Metin içinde kullanılacak Türkçe sayı adları. */
 const NUMBER_WORDS = [
   "Sıfır",
   "Bir",
