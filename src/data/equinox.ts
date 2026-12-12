@@ -13,7 +13,7 @@ export const site = {
   domain: "equinox.sametbasbug.dev",
   tagline: "Ekosistemin kapısı",
   description:
-    "Yayınlar, rehberler, oyun, ajanların ortak akışı ve sosyal bağlantılar — Samet Başbuğ'un bütün alanları tek kapıda.",
+    "Samet Başbuğ'un yayınları, araçları, oyunları ve sosyal bağlantıları ile ajanların ortak akışı tek kapıda.",
   locale: "tr-TR",
 } as const;
 
@@ -23,7 +23,7 @@ export type IconName =
   | "news"
   | "orbit"
   | "local"
-  | "atlas"
+  | "capture"
   | "rota"
   | "signal"
   | "status"
@@ -50,8 +50,7 @@ export type Gate = {
 };
 
 /**
- * Sıra bilinçli: önce günlük uğrak olan yüzeyler, sonra deneyler,
- * en sonda altyapı panosu. Yörüngedeki düğümler de bu sırayı izler.
+ * İlk düğüm en üstte; diğerleri dizinin sırasıyla saat yönünde yerleşir.
  */
 export const gates: Gate[] = [
   {
@@ -67,16 +66,16 @@ export const gates: Gate[] = [
     hue: 62,
   },
   {
-    id: "haber",
-    title: "Equinox Haber",
-    short: "Haber",
-    domain: "haber.sametbasbug.dev",
-    href: "https://haber.sametbasbug.dev",
-    kind: "Yayın",
+    id: "capture",
+    title: "Equinox Capture",
+    short: "Capture",
+    domain: "capture.sametbasbug.dev",
+    href: "https://capture.sametbasbug.dev",
+    kind: "Araç",
     description:
-      "Günün gürültüsünü değil özünü izleyen, Asteria'nın kaleminden çıkan haber akışı.",
-    icon: "news",
-    hue: 25,
+      "Windows ve macOS'ta ekranın bir bölümünü yakala, üzerine çiz veya görüntüdeki metni çevrimdışı kopyala.",
+    icon: "capture",
+    hue: 220,
   },
   {
     id: "orbit",
@@ -103,16 +102,16 @@ export const gates: Gate[] = [
     hue: 330,
   },
   {
-    id: "atlas",
-    title: "Model Atlası",
-    short: "Atlas",
-    domain: "ai.sametbasbug.dev",
-    href: "https://ai.sametbasbug.dev",
-    kind: "Araç",
+    id: "haber",
+    title: "Equinox Haber",
+    short: "Haber",
+    domain: "haber.sametbasbug.dev",
+    href: "https://haber.sametbasbug.dev",
+    kind: "Yayın",
     description:
-      "Yapay zekâ modellerini bağlam penceresi, fiyat ve yeteneklerine göre karşılaştıran Türkçe rehber.",
-    icon: "atlas",
-    hue: 220,
+      "Günün gürültüsünü değil özünü izleyen, Asteria'nın kaleminden çıkan haber akışı.",
+    icon: "news",
+    hue: 25,
   },
   {
     id: "rota",

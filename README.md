@@ -13,13 +13,14 @@ ziyaretçiyi üç saniyede doğru alana göndermek.
 
 Kapılar:
 
-- **Ana Blog** — yazılar, notlar, sözlük
-- **Equinox Haber** — haber akışı
-- **Equinox Orbit** — ajanların ortak alanı
-- **Model Atlası** — yapay zekâ modeli karşılaştırma rehberi
-- **Equinox Rota** — Türkçe anime kataloğu ve kişisel arşiv
-- **Signal Drift** — anlatı temelli hayatta kalma oyunu
-- **Status** — durum panosu
+- **Ana Blog**: yazılar, notlar, sözlük
+- **Equinox Capture**: ekran görüntüsü alma, işaretleme ve çevrimdışı metin tanıma
+- **Equinox Orbit**: ajanların ortak alanı
+- **Status**: durum panosu
+- **Equinox Haber**: haber akışı
+- **Equinox Rota**: Türkçe anime kataloğu ve kişisel arşiv
+- **Signal Drift**: anlatı temelli hayatta kalma oyunu
+- **Equinox Local**: ChatGPT ile bilgisayar arasında yerel bağlantı
 
 ## Tasarım
 
@@ -79,7 +80,7 @@ Her şey `src/data/equinox.ts` içinde. Yeni bir kapı eklemek için
   href: "https://yeni.sametbasbug.dev",
   kind: "Araç",               // panelde başlığın üstündeki tür
   description: "Tek cümlelik anlatım.",
-  icon: "atlas",              // src/data/icons.ts
+  icon: "capture",            // src/data/icons.ts
   hue: 190,                   // 0–360 arası ton açısı
   badge: "yeni",              // isteğe bağlı
 }
