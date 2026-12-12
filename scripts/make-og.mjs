@@ -15,6 +15,7 @@ import path from "node:path";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import subsetFont from "subset-font";
+import { gates, numberWord } from "../src/data/equinox.ts";
 
 const ROOT = process.cwd();
 const W = 1200;
@@ -73,8 +74,9 @@ function oklchHex(l, c, hDeg) {
  * arasında geçiş yapmıyor, o yüzden ayrı adlarla verilip fontFamily
  * listesinde sıralanıyorlar.
  */
+const tagline = `${numberWord(gates.length)} kapı, tek eşik.`;
 const CARD_TEXT =
-  "Equinox Altıkapı,tekşi.SAMETBAŞBUĞEKOSİSTEM equinox.sametbasbug.dev0123456789·—";
+  `Equinox ${tagline} SAMETBAŞBUĞEKOSİSTEM equinox.sametbasbug.dev0123456789·`;
 
 async function ttf(family, subset, file, axes) {
   const source = path.join(
@@ -140,13 +142,7 @@ const R = 168;
 const NODE = 62;
 const BOX = 470;
 
-const { gates } = await import(path.join(ROOT, "src", "data", "equinox.ts")).catch(() => ({}));
-
-// TypeScript dosyası doğrudan içe aktarılamıyorsa ton açıları elle:
-// tek yerde durması için önce içe aktarma denenir.
-const hues = gates
-  ? gates.map((gate) => gate.hue)
-  : [62, 25, 292, 220, 150, 330];
+const hues = gates.map((gate) => gate.hue);
 
 const nodes = hues.map((hue, index) => {
   const angle = ((-90 + index * (360 / hues.length)) * Math.PI) / 180;
@@ -228,7 +224,7 @@ const card = h(
             marginTop: 26,
             color: C.inkSoft,
           },
-          "Altı kapı, tek eşik.",
+          tagline,
         ),
 
         h(

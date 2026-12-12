@@ -5,7 +5,7 @@ import Icon from "./Icon.astro";
 /**
  * Konsolun sağ yarısı: seçili alanın kartı.
  *
- * Altı panelin altısı da HTML'de duruyor, aynı ızgara gözünde üst üste.
+ * Tüm paneller HTML'de duruyor, aynı ızgara gözünde üst üste.
  * Böylece yükseklik en uzun panele göre sabitleniyor (geçişte sayfa
  * zıplamıyor) ve bağlantılar tarayıcıya da arama motoruna da görünür
  * kalıyor. Seçili olmayanlar `visibility: hidden` — yalnızca `opacity`
@@ -82,7 +82,7 @@ const totalLabel = String(total).padStart(2, "0");
 
 <style>
   .panel {
-    /* Altı panel tek gözde üst üste. */
+    /* Paneller tek gözde üst üste. */
     grid-area: 1 / 1;
     position: relative;
     display: flex;

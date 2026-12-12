@@ -24,9 +24,9 @@ export const icons: Record<IconName, Icon> = {
   local: {
     inner: `<rect x="3.5" y="4.5" width="17" height="11" rx="2"/><path d="M8.5 19.5h7M12 15.5v4"/><path d="m8 10 2-2 2 2 2-2 2 2"/>`,
   },
-  // Karşılaştırma eksenleri — Model Atlası
-  atlas: {
-    inner: `<path d="M4.4 4.4v15.2h15.2"/><path d="M8 19.6v-5.6M12 19.6V8.8M16 19.6v-8.2"/>`,
+  // Yakalama çerçevesi ve objektif
+  capture: {
+    inner: `<path d="M8.5 4H6a2 2 0 0 0-2 2v2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><circle cx="12" cy="12" r="3.5"/>`,
   },
   /* Rota'nın kendi yüzü, 24 ızgarasına indirilmiş hâli: kulaklar, yüz ve
      iki göz. Marka işaretindeki yanak, ağız ve yıldız bu boyutta lekeye
