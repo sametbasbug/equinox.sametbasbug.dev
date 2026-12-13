@@ -1,61 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
-import { gates } from "../data/equinox";
+import Threshold from "../components/Threshold.astro";
+import Arrow from "../components/Arrow.astro";
 ---
-
-<Base
-  title="Bu rota yok"
-  description="Aradığın Equinox adresi taşınmış ya da hiç açılmamış olabilir."
-  indexable={false}
->
-  <main class="flex min-h-[100svh] flex-col justify-center px-5 py-24 sm:px-8">
-    <div class="mx-auto w-full max-w-[88rem]">
-      <p class="label rise flex items-center gap-3" style="--rise-delay:100ms">
-        <span class="inline-block h-px w-10 bg-ember"></span>
-        404
-      </p>
-
-      <h1 class="mt-7">
-        <span class="line-mask">
-          <span
-            class="text-display block text-[clamp(2.4rem,9vw,6rem)]"
-            style="--line-delay:200ms"
-          >
-            Bu kapı yok.
-          </span>
-        </span>
-      </h1>
-
-      <p class="rise mt-7 max-w-xl text-lg leading-relaxed text-ink-soft" style="--rise-delay:420ms">
-        Aradığın adres taşınmış ya da hiç açılmamış olabilir. Eşik hâlâ yerinde —
-        buradan devam edebilirsin.
-      </p>
-
-      <div class="rise mt-10 flex flex-wrap gap-3" style="--rise-delay:560ms">
-        <a
-          href="/"
-          class="group inline-flex items-center gap-3 rounded-full bg-ember px-6 py-3 text-sm font-medium text-surface transition-all duration-500 hover:gap-5"
-        >
-          Eşiğe dön
-          <span class="transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">
-            →
-          </span>
-        </a>
-
-        {
-          gates.slice(0, 3).map((gate) => (
-            <a
-              class="tone inline-flex items-center rounded-full border border-line/70 px-5 py-3 text-sm text-ink-soft transition-colors duration-400 hover:text-ink"
-              style={`--hue:${gate.hue}; border-color:color-mix(in oklab, var(--accent) 22%, var(--c-line))`}
-              href={gate.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {gate.title}
-            </a>
-          ))
-        }
-      </div>
+<Base title="Sayfa bulunamadı" description="Aradığın Equinox sayfası bulunamadı." indexable={false}>
+  <main>
+    <Threshold />
+    <div class="title">
+      <h1 class="display">404</h1>
+      <p>Burada bir şey yok.</p>
     </div>
+    <a href="/#urunler" class="ink-link">Ürünlere dön <Arrow direction="up" /></a>
   </main>
 </Base>
+<style>
+  main { position: relative; isolation: isolate; text-align: center; min-height: max(26rem, 100svh); }
+  .title { position: absolute; inset: 34% 0 auto; transform: translateY(-50%); }
+  h1 { font-size: min(28vw, 23svh); margin-bottom: 1rem; }
+  a { position: absolute; bottom: 12%; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem; padding: .75rem; }
+</style>

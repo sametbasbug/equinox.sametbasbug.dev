@@ -1,391 +1,218 @@
 ---
 import Base from "../layouts/Base.astro";
-import GatePanel from "../components/GatePanel.astro";
-import OrbitMap from "../components/OrbitMap.astro";
+import Threshold from "../components/Threshold.astro";
+import Catalog from "../components/Catalog.astro";
+import Collective from "../components/Collective.astro";
+import Mark from "../components/Mark.astro";
+import Arrow from "../components/Arrow.astro";
 import Icon from "../components/Icon.astro";
-import { crew, gates, numberWord, site, socials } from "../data/equinox";
+import { site, crew, numberWord } from "../data/equinox";
 
-// Sahip listesi de hesap listesinden türer: yeni bir sahip eklemek için
-// `socials`e satır yazmak yeterli, burada ikinci bir yer güncellenmiyor.
-// Sıra ilk görülme sırasına göre.
-const owners = [...new Set(socials.map((social) => social.owner))];
-const year = new Date().getFullYear();
-
-// Kadro başlığındaki sayılar da listeden türer; metinle ekrandaki kart
-// sayısı ayrışmasın diye elle yazılmıyor. Model taşımayan tek kayıt insan.
-const humans = crew.filter((member) => !member.model).length;
-const machines = crew.length - humans;
+const humans = crew.filter(({ model }) => !model).length;
+const agents = numberWord(crew.length - humans).toLocaleLowerCase("tr");
 ---
 
 <Base>
-  <!-- ————————————————————————————— EŞİK ————————————————————————————— -->
-  {/* Hero yalnızca kimlik taşıyor: gezinmenin tamamı hemen altındaki
-      konsolda. Eskiden buradaki şema oraya taşındı. */}
-  <section class="relative px-5 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-14">
-    <div class="mx-auto w-full max-w-[88rem]">
-      <div>
-        <p class="label rise flex items-center gap-3" style="--rise-delay:120ms">
-          <span class="inline-block h-px w-10 bg-ember"></span>
-          {site.owner} · Ekosistem
-        </p>
-
-        <h1 class="mt-7">
-          <span class="line-mask">
-            <span
-              class="text-display wordmark block text-[clamp(3.9rem,13vw,8rem)]"
-              style="--line-delay:200ms"
-            >
-              Equinox
-            </span>
-          </span>
-
-          {/* Eşiğin kendisi: adın altından sağa doğru çekilen ufuk çizgisi. */}
-          <span class="threshold" aria-hidden="true"></span>
-
-          <span class="line-mask mt-3 block sm:mt-4">
-            <span
-              class="text-display block text-[clamp(1.6rem,4.4vw,2.7rem)] text-ink-soft"
-              style="--line-delay:340ms"
-            >
-              {numberWord(gates.length)} kapı, <span class="text-ink">tek eşik.</span>
-            </span>
-          </span>
-        </h1>
-
-        {/* Hero'da tanıtım cümlesi ve sayaç satırı yok; ikisi de hero'yu
-            uzatıp konsolu katlamanın altına itiyordu. Tanıtım cümlesinin
-            kısa hâli konsol başlığının altında, anlattığı şeyin yanında. */}
-      </div>
-    </div>
-  </section>
-
-  <!-- ———————————————————————————— KONSOL ———————————————————————————— -->
-  {/* Şema seçer, panel gösterir. Solda kumanda, sağda sonuç; dar ekranda
-      alt alta ama aynı sırayla. */}
-  <section id="kapilar" class="scroll-mt-16 px-5 pb-24 sm:px-8 sm:pb-32">
-    <div class="mx-auto max-w-[88rem]">
-      <div class="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-line/60 pb-5">
-        <h2 class="text-display text-3xl sm:text-4xl">Kapılar</h2>
-        <p class="label hidden sm:block">
-          {gates.length} alan · şemadan seç · yeni sekmede açılır
-        </p>
-      </div>
-
-      {/* Sayfanın tek anlatı cümlesi. Hero'da değil burada, çünkü orada
-          konsolun söylediğini tekrar edip katlamayı aşağı itiyordu. */}
-      <p class="reveal mt-5 max-w-xl leading-relaxed text-ink-soft">
-        Yayınlar, araçlar, bir oyun ve ajanların ortak akışı: <span class="text-ink"
-          >hepsi ayrı birer alan.</span
-        >
-      </p>
-
-      {/* Dar ekranda şema ile panel tek ekrana sığmalı: düğüme dokunan
-          sonucu görmek için kaydırmak zorunda kalmasın. Şema o yüzden
-          telefonda daha küçük ve aradaki boşluk dar. */}
-      <div
-        class="mt-7 grid items-center gap-8 lg:grid-cols-[minmax(0,29rem)_minmax(0,1fr)] lg:gap-14"
-      >
-        <div class="rise mx-auto w-full max-w-[19rem] sm:max-w-[24rem] lg:mx-0 lg:max-w-none">
-          <OrbitMap />
-        </div>
-
-        <div class="deck">
-          {
-            gates.map((gate, index) => (
-              <GatePanel gate={gate} index={index} total={gates.length} current={index === 0} />
-            ))
-          }
-        </div>
-
-        {/* JavaScript yoksa seçici çalışmaz; tüm paneller açılır
-            ve şemanın düğümleri gizlenir. Bağlantıların hepsi zaten
-            HTML'de duruyor, sayfa işlevini kaybetmiyor. */}
-        <noscript>
-          <style>
-            .deck {
-              gap: 1rem;
-            }
-
-            .deck > .panel {
-              grid-area: auto !important;
-              opacity: 1 !important;
-              visibility: visible !important;
-              transform: none !important;
-            }
-
-            .orbit__nodes {
-              display: none !important;
-            }
-          </style>
-        </noscript>
-      </div>
-    </div>
-  </section>
-
-  <!-- ———————————————————————————— SOSYAL ———————————————————————————— -->
-  {/* Kapıların hemen altında: hesaplar sayfanın dibine atılmayacak kadar
-      çok kullanılıyor. Kadro onların altında kalıyor. */}
-  <section class="px-5 pb-24 sm:px-8 sm:pb-32">
-    <div class="mx-auto max-w-[88rem]">
-      <div class="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-line/60 pb-5">
-        <h2 class="text-display text-3xl sm:text-4xl">Başka yerlerde</h2>
-        <p class="label hidden sm:block">Hesaplar sahibine göre ayrıldı</p>
-      </div>
-
-      {/* İki sütuna bölündüğünde geniş ekranda ortada kocaman bir boşluk
-          kalıyordu; tek satırda, sahibi çipin solunda duruyor. */}
-      <div class="reveal mt-8 flex flex-col gap-6 sm:flex-row sm:flex-wrap sm:gap-x-16 sm:gap-y-6">
-        {
-          owners.map((owner) => (
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <p class="label">{owner}</p>
-              <ul class="flex flex-wrap gap-2.5">
-                {socials
-                  .filter((social) => social.owner === owner)
-                  .map((social) => (
-                    <li>
-                      <a
-                        class="social group inline-flex items-center gap-2.5 rounded-full border border-[var(--panel-line)] bg-[var(--panel)] py-2.5 pr-5 pl-4 text-sm text-ink-soft backdrop-blur-sm transition-colors duration-400 hover:border-ember/60 hover:text-ink"
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${owner} · ${social.label}`}
-                      >
-                        <Icon
-                          name={social.icon}
-                          class="h-4 w-4 text-ink-faint transition-colors duration-400 group-hover:text-ember"
-                        />
-                        {social.label}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ————————————————————————————— KADRO ————————————————————————————— -->
-  <section class="px-5 pb-24 sm:px-8 sm:pb-28">
-    <div class="mx-auto max-w-[88rem]">
-      {/* Başlık kalıbı üç bölümde de aynı: ad solda, bağlam sağda, altında
-          ince çizgi. Değişkenlik hero'nun işi. */}
-      <div
-        class="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-line/60 pb-5"
-      >
-        <h2 class="text-display text-3xl sm:text-4xl">Kadro</h2>
-        <a
-          href="https://sametbasbug.dev/yazarlar/"
-          class="label link-underline text-ember"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Kadro sayfası →
+  <main id="sayfa">
+    <section class="hero" aria-labelledby="title">
+      <Threshold />
+      <header class="wrap mast arrival">
+        <a class="identity" href="#sayfa" aria-label={`${site.title} ana sayfa`}>
+          <Mark /><span>{site.title}</span>
         </a>
+        <nav aria-label="Bölümler">
+          <a class="ink-link" href="#urunler">Ürünler</a>
+          <a class="ink-link" href="#ekip">Kadro</a>
+          <a class="ink-link" href="#sosyal">Sosyal</a>
+        </nav>
+        <a href={site.statusUrl} class="health ink-link" target="_blank" rel="noreferrer" aria-label="Sistem durumu">
+          <Icon name="status" class="size-6" /><span>Sistem durumu</span><Arrow />
+        </a>
+      </header>
+      <div class="marquee">
+        <h1 id="title" class="display" aria-label={site.title}>
+          {Array.from(site.title).map((letter, index) => (
+            <span class="letter" aria-hidden="true" style={`--order:${index}`}>
+              {letter === "i" ? <span class="spark"><span>i</span></span> : letter}
+            </span>
+          ))}
+        </h1>
+        <p class="arrival" style="--delay:.25s">{numberWord(humans)} insan ve {agents} yapay zekânın ortak atölyesi.</p>
       </div>
-
-      <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-        {numberWord(humans)} insan, {numberWord(machines).toLocaleLowerCase("tr")} yapay zekâ.{" "}
-        <span class="text-ink">Hiçbiri diğerinin yerine konuşmuyor.</span>
-      </p>
-
-      <ul
-        class="reveal mt-9 grid gap-px overflow-hidden rounded-2xl border border-[var(--panel-line)] bg-line/60 sm:grid-cols-2 lg:grid-cols-5"
-      >
-        {
-          crew.map((member) => (
-            <li class="bg-[var(--panel)] backdrop-blur-sm">
-              <a
-                class="member group flex h-full items-center gap-4 p-5 transition-colors duration-500 hover:bg-[var(--panel-hover)]"
-                href={member.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  src={member.avatar}
-                  alt=""
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  decoding="async"
-                  class="member__avatar size-14 shrink-0 rounded-full border object-cover"
-                  style={member.pixelated ? "image-rendering: pixelated" : undefined}
-                />
-                <span class="min-w-0">
-                  <span class="text-display block text-lg leading-tight transition-colors duration-300">
-                    {member.name}
-                  </span>
-                  <span class="label mt-1.5 block text-[0.6rem] leading-relaxed">{member.role}</span>
-                  <span class="mt-1 block font-mono text-[0.62rem] text-ink-faint/80">
-                    {member.model ?? "insan"}
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- ———————————————————————————— ALT BİLGİ ———————————————————————————— -->
-  <footer class="border-t border-line/60 px-5 py-10 sm:px-8">
-    <div
-      class="mx-auto flex max-w-[88rem] flex-col gap-4 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p><span class="font-mono text-ink-soft">{site.domain}</span> — kapı, lobi değil.</p>
-      <p class="font-mono">
-        {/* `&` ile ay işareti arasındaki boşluk açıkça veriliyor: satır
-            sonundaki boşluğu Astro yutuyor ve ikisi bitişik çıkıyordu. */}
-        © {year} {site.owner} · Astro ile kuruldu · <span class="text-ember">☀</span> Hemera &amp;{
-          " "
-        }<span class="text-veil">☾</span> Nyx
-      </p>
-    </div>
-  </footer>
+      <div class="console wrap">
+        <p class="clock mono arrival" hidden>
+          <span>İstanbul</span>
+          <time></time>
+        </p>
+        <a class="enter arrival" href="#urunler" style="--delay:.38s">
+          <span>Ürünleri keşfet</span>
+          <span class="compass"><Arrow direction="down" /></span>
+        </a>
+        <button id="motion" class="arrival" type="button" hidden>
+          <span></span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M4 2h2v12H4zm6 0h2v12h-2z"/>
+            <path class="play" d="M4 1L14 8L4 15Z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <Catalog />
+    <Collective />
+  </main>
 </Base>
 
 <style>
-  /* Paneller tek gözde üst üste duruyor; yükseklik en uzun olana göre
-     sabitleniyor, geçişte sayfa zıplamıyor. */
-  .deck {
+  .hero {
+    isolation: isolate;
+    position: relative;
+    min-height: max(36rem, 100svh);
+    background: var(--night);
+    overflow: clip;
+  }
+  .mast, .console {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 2;
     display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    font-size: clamp(.85rem, 1.04vw, 1rem);
   }
-
-  /* Ada bitişik ufuk çizgisi. Sütunun biraz dışına taşıp sönüyor:
-     kapanmış bir kenar değil, devam eden bir eşik izlenimi versin. */
-  .threshold {
-    display: block;
-    width: calc(100% + 8rem);
-    /* Sağa taşan uç ekranın kenarında durmalı: `100vw` çizgiyi sol iç
-       boşluk kadar dışarı taşırıp yatay kaymaya yol açıyordu. */
-    max-width: calc(100vw - 1.25rem);
-    height: 1px;
-    margin-top: 0.5rem;
-    background: linear-gradient(
-      90deg,
-      var(--c-ember),
-      color-mix(in oklab, var(--c-veil) 75%, transparent) 46%,
-      transparent 94%
-    );
-    opacity: 0.75;
-    transform-origin: left;
+  .mast { top: clamp(.9rem, 3.5svh, 3.5rem); }
+  nav { display: flex; gap: clamp(1rem, 3.1vw, 4rem); }
+  .mast a { display: flex; gap: .55rem; justify-content: center; align-items: center; min-height: 44px; }
+  .identity { justify-self: start; }
+  .identity span { font: 480 1.5rem/1 var(--display); letter-spacing: -.055em; }
+  .identity :global(.mark) { width: 2.15rem; color: var(--dawn); transition: transform .9s var(--ease); }
+  .identity:hover :global(.mark) { transform: rotate(180deg); }
+  .health { justify-self: end; }
+  .health :global(.arrow) { width: 1rem; }
+  .health :global(.size-6) { display: none; }
+  .marquee {
+    position: absolute;
+    z-index: 1;
+    inset: 33% 0 auto;
+    transform: translateY(-50%); translate: 0 var(--threshold-lift, 0px);
+    text-align: center;
+    pointer-events: none;
   }
-
-  @media (min-width: 40rem) {
-    .threshold {
-      max-width: calc(100vw - 2rem);
-    }
+  h1 {
+    font-size: min(21.5vw, max(7rem, 23svh));
+    line-height: .99;
+    letter-spacing: -.038em;
+    padding-right: .07em;
+    font-weight: 355;
   }
-
+  .letter { display: inline-block; }
+  .spark { position: relative; }
+  .spark > span { display: inline-block; clip-path: inset(34% -.1em 0); }
+  .spark::before {
+    content: ""; position: absolute; width: .15em; aspect-ratio: 1;
+    top: .28em; left: .055em;
+    background: var(--dawn);
+    clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  }
+  .marquee p {
+    font-size: clamp(.88rem, 1.4vw, 1.45rem);
+    font-weight: 380; letter-spacing: -.016em;
+    margin: clamp(1.1rem, 3.2svh, 2.5rem) auto 0; color: #f1e8dd; text-wrap: balance;
+    max-width: calc(100% - 2.5rem);
+    text-shadow: 0 1px 9px rgb(0 0 0 / .7);
+  }
+  .console { bottom: clamp(1.4rem, 5.2svh, 4.5rem); align-items: end; color: var(--soft); }
+  .enter {
+    grid-column: 2;
+    display: flex; align-items: center; flex-direction: column; gap: 1rem;
+    font-size: clamp(.95rem, 1.17vw, 1.25rem); color: var(--paper);
+    text-shadow: 0 1px 9px rgb(0 0 0 / .8);
+  }
+  .compass {
+    display: grid; place-items: center; width: clamp(3rem, 4vw, 4.5rem); aspect-ratio: 1;
+    border: 1px solid rgb(255 247 230 / .45); border-radius: 50%;
+    transition: color .45s, background .45s;
+    position: relative;
+  }
+  .compass::after {
+    content: ""; position: absolute; inset: -5px; border: 1px solid var(--dawn);
+    border-radius: inherit; clip-path: inset(70% 0 0 0); transition: clip-path .5s var(--ease);
+  }
+  .enter:is(:hover,:focus-visible) .compass { background: var(--paper); color: var(--night); }
+  .enter:is(:hover,:focus-visible) .compass::after { clip-path: inset(0); }
+  .clock, #motion { display: flex; align-items: center; gap: .75rem; min-height: 44px; }
+  .clock time { color: var(--paper); letter-spacing: .05em; }
+  #motion { justify-self: end; font-size: .82rem; min-width: 44px; justify-content: flex-end; }
+  #motion:hover { color: var(--paper); }
+  #motion svg { color: var(--dawn); }
+  :global(html[data-paused]) .pause, :global(html:not([data-paused])) .play { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .threshold {
-      animation: draw 1.5s var(--ease-out-expo) both;
-      animation-delay: 560ms;
-    }
+    :global(html:not([data-settled])) .letter { animation: enter 1.2s calc(.045s * var(--order)) var(--ease) both; }
+    :global(html[data-live]) .spark::before { animation: gleam 7s 1s ease-in-out infinite; }
+    :global(html[data-live]) .compass :global(.arrow) { animation: descend 3.5s 1.2s ease-in-out infinite; }
   }
-
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
+  @keyframes enter {
+    from { opacity: .12; transform: translateY(.19em) rotate(4deg); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
   }
-
-  /* Kadroda kişiye özel ton yok: her isim kor rengiyle yanıyor. Beş ayrı
-     ton "bu renk kimdi" sorusunu doğuruyordu; kapılarda ton bir işe
-     yarıyor (kartla yörünge düğümünü eşliyor), burada yaramıyor. */
-  .member__avatar {
-    border-color: color-mix(in oklab, var(--c-ember) 30%, var(--c-line));
-    transition:
-      border-color 0.45s ease,
-      transform 0.55s var(--ease-out-expo);
+  @keyframes gleam { 0%, 66% { transform: rotate(0); } 82% { transform: rotate(45deg) scale(1.22); } 100% { transform: rotate(90deg); } }
+  @keyframes descend { 0%, 52%, 100% { transform: none; } 68% { transform: translateY(4px); } 84% { transform: translateY(-1px); } }
+  @media (max-width: 48rem) {
+    .identity span, .health span, .health :global(.arrow), #motion span { display: none; }
+    .health :global(.size-6) { display: block; }
+    .identity, .health { width: 44px; }
+    .identity { margin-left: -.35rem; }
+    .health, #motion { margin-right: -.55rem; }
+    #motion { justify-content: center; }
+    .clock { flex-direction: column; align-items: start; justify-content: center; gap: .2rem; font-size: .59rem; }
+    .marquee { top: 36%; }
+    h1 { font-size: min(24vw, 20svh); }
+    .marquee p { font-size: clamp(.825rem, 3.5vw, 1.05rem); }
+    .console { bottom: 6svh; }
   }
-
-  .member:hover .member__avatar {
-    border-color: var(--c-ember);
-    transform: scale(1.05);
-  }
-
-  .member:hover .text-display {
-    color: var(--c-ember);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .member__avatar {
-      transition: none;
-      transform: none !important;
-    }
+  @media (max-width: 23rem) {
+    .mast { font-size: .76rem; }
+    nav { gap: .85rem; }
   }
 </style>
 
 <script>
-  // Konsol: yörüngedeki düğüm seçer, panel gösterir.
-  //
-  // Aynı `data-gate` değerini taşıyan her öğe — düğüm, çekirdekten çıkan
-  // kol ve panel — birlikte `is-current` alır. Yeni bir işaretli öğe
-  // eklemek için aynı değeri vermek yeterli.
-  const marks = new Map<string, Element[]>();
-
-  for (const el of document.querySelectorAll<HTMLElement | SVGElement>("[data-gate]")) {
-    const id = el.dataset.gate;
-    if (!id) continue;
-    marks.set(id, [...(marks.get(id) ?? []), el]);
-  }
-
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-gate]')];
-
-  const select = (id: string, moveFocus = false) => {
-    for (const [key, els] of marks) {
-      const on = key === id;
-      for (const el of els) el.classList.toggle("is-current", on);
-    }
-
-    // Sekme grubunda gezinme tek durakta olsun: seçili olan dışındakiler
-    // sekme sırasından çıkıyor, aralarında ok tuşlarıyla dolaşılıyor.
-    for (const tab of tabs) {
-      const on = tab.dataset.gate === id;
-      tab.setAttribute("aria-selected", String(on));
-      tab.tabIndex = on ? 0 : -1;
-      if (on && moveFocus) tab.focus();
-    }
-  };
-
-  // Masaüstünde üzerine gelmek seçmeye yetiyor: siteye gitmek için gereken
-  // tıklama sayısı böylece artmıyor. Dokunmatikte `pointerenter` dokunuşla
-  // geliyor ama `pointerleave` hiç gelmiyor, o yüzden orada yalnızca tıklama.
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  const STEP: Record<string, number> = {
-    ArrowRight: 1,
-    ArrowDown: 1,
-    ArrowLeft: -1,
-    ArrowUp: -1,
-  };
-
-  tabs.forEach((tab, index) => {
-    const id = tab.dataset.gate;
-    if (!id) return;
-
-    tab.addEventListener("click", () => select(id));
-    if (canHover) tab.addEventListener("pointerenter", () => select(id));
-
-    tab.addEventListener("keydown", (event) => {
-      const step = STEP[event.key];
-      let next = -1;
-
-      if (step) next = (index + step + tabs.length) % tabs.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = tabs.length - 1;
-      else return;
-
-      event.preventDefault();
-      const target = tabs[next].dataset.gate;
-      if (target) select(target, true);
-    });
+  const root = document.documentElement;
+  root.dataset.live = "true";
+  const control = document.querySelector<HTMLButtonElement>("#motion")!;
+  const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
+  const clock = document.querySelector<HTMLElement>(".clock")!;
+  const time = clock.querySelector("time")!;
+  const format = new Intl.DateTimeFormat("tr-TR", {
+    hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Europe/Istanbul",
   });
+  let timer: number | undefined;
+  const sync = () => {
+    const paused = root.dataset.paused === "true" || prefersStill.matches;
+    control.hidden = prefersStill.matches;
+    const label = paused ? "Hareketi başlat" : "Hareketi durdur";
+    control.setAttribute("aria-label", label);
+    control.querySelector("span")!.textContent = label;
+    clearInterval(timer);
+    clock.hidden = paused;
+    if (!paused && !document.hidden) {
+      const tick = () => {
+        time.textContent = format.format(new Date());
+        time.dateTime = time.textContent;
+      };
+      tick();
+      timer = window.setInterval(tick, 1000);
+    }
+    document.dispatchEvent(new CustomEvent("equinox:motion", { detail: { paused } }));
+  };
+  control.addEventListener("click", () => {
+    root.dataset.settled = "true";
+    if (root.dataset.paused) delete root.dataset.paused;
+    else root.dataset.paused = "true";
+    try { localStorage.setItem("equinox:paused", root.dataset.paused ?? "false"); } catch {}
+    sync();
+  });
+  prefersStill.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  sync();
+  window.setTimeout(() => root.dataset.settled = "true", 1800);
 </script>

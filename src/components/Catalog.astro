@@ -1,0 +1,183 @@
+---
+import Arrow from "./Arrow.astro";
+import Icon from "./Icon.astro";
+import { gates } from "../data/equinox";
+
+const ordinal = (n: number) => String(n).padStart(2, "0");
+---
+
+<section id="urunler" class="catalog wrap" aria-labelledby="index-label">
+  <header id="kapilar">
+    <h2 id="index-label" class="display chapter">Ürünler<sup class="mono number">({ordinal(gates.length)})</sup></h2>
+    <div class="horizon" aria-hidden="true"><i></i></div>
+  </header>
+
+  <ol class="records">
+    {gates.map((gate, n) => {
+      const internal = gate.href.startsWith("#");
+      return (
+        <li id={gate.id} style={`--order:${n};--hue:${gate.hue}`} class="record">
+          <a class="entry" href={gate.href} target={internal ? undefined : "_blank"}
+             rel={internal ? undefined : "noreferrer"} aria-labelledby={`name-${gate.id}`}
+             aria-describedby={`desc-${gate.id}`}>
+            <span class="index mono" aria-hidden="true">{ordinal(n+1)}</span>
+            <Icon name={gate.icon} class="sign" />
+            <h3 id={`name-${gate.id}`}>{gate.title}</h3>
+            <span class="kind">{gate.kind}</span>
+            <Arrow direction={internal ? "down" : "out"} />
+            <div class="print">
+              <img loading="lazy" decoding="async" alt="" width="1120" height="980" src={`/gravur/${gate.id}.webp`} />
+              <div class="imprint" aria-hidden="true">
+                <p class="display">{gate.short}</p>
+                {gate.badge && <span class="mono">{gate.badge}</span>}
+              </div>
+            </div>
+            <p class="desc" id={`desc-${gate.id}`}>{gate.description}</p>
+            <span class="action">{gate.action}<Arrow direction={internal ? "down" : "out"} /></span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</section>
+
+<style>
+  .catalog { padding-top: clamp(3rem, 7svh, 7rem); }
+  header { display: flex; align-items: center; gap: 3rem; margin-bottom: clamp(1.5rem, 3.2vw, 4rem); }
+  .horizon {
+    display: flex; flex: 1; align-items: center;
+    background: linear-gradient(to right, transparent, var(--hairline)) center / 100% 1px no-repeat;
+    height: 4rem; overflow: hidden; justify-content: end;
+  }
+  .horizon i { border-radius: 50%; border: 1px solid var(--dawn); height: 1.5rem; width: 1.5rem; background: linear-gradient(var(--dawn) 50%, transparent 50%); }
+  .records { position: relative; }
+  .record { --tint: oklch(.84 .12 var(--hue)); scroll-margin-top: 1rem; border-top: 1px solid var(--hairline); }
+  .record:last-child { border-bottom: 1px solid var(--hairline); }
+  .entry {
+    display: grid; align-items: center;
+    grid-template-columns: clamp(5rem, 24vw, 15rem) 1fr auto;
+    grid-template-areas: "print kind arrow" "print name arrow" "print desc desc" "print action action";
+    column-gap: clamp(1rem, 4vw, 4rem);
+    padding: clamp(1.35rem, 2.6vw, 2.5rem) 0;
+  }
+  .index, .imprint, .entry :global(.sign) { display: none; }
+  h3 { grid-area: name; font: 420 clamp(1.4rem, 4vw, 2.6rem)/1.1 var(--display); letter-spacing: -.045em; }
+  .kind { grid-area: kind; color: var(--tint); font-size: .75rem; margin-bottom: .35rem; }
+  .entry > :global(.arrow) { grid-area: arrow; color: var(--tint); }
+  .print { grid-area: print; position: relative; align-self: stretch; overflow: hidden; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .desc { grid-area: desc; color: var(--soft); font-size: clamp(.84rem, 2.2vw, 1rem); line-height: 1.52; max-width: 48ch; margin-top: .6rem; text-wrap: pretty; }
+  .action { display: flex; align-items: center; gap: .45em; grid-area: action; margin-top: 1rem; font-size: .86rem; color: var(--tint); }
+  .action :global(.arrow) { width: 1rem; }
+  .entry:hover h3, .entry:focus-visible h3 { color: var(--tint); }
+  @media (max-width: 34rem) {
+    .entry { grid-template-columns: 26% minmax(0,1fr); grid-template-areas: "print kind" "print name" "print desc" "print action"; }
+    .entry > :global(.arrow) { display: none; }
+    .print { align-self: start; aspect-ratio: 4/5; }
+    img { object-position: 50% 0; }
+    .action { margin-top: .7rem; min-height: 1.5rem; }
+  }
+
+  /* Tek bağlantı hem dizin satırı hem de afiştir. Dokunmatik veya JS'siz
+     gezinmede afiş ve açıklaması satırı asla terk etmez. */
+  @media (min-width: 58rem) and (hover: hover) and (pointer: fine) {
+    .records.staged { --plate: 46%; --row: clamp(3.25rem, min(4.75vw, 7.4svh), 5rem); --inset: clamp(1.4rem, 2.7vw, 3.5rem); }
+    .staged .record { margin-left: 52%; scroll-margin-top: calc(var(--order) * var(--row) + 6rem); }
+    .staged .entry {
+      display: flex; align-items: center; gap: clamp(.7rem, 1.15vw, 1.5rem); padding: 0 .25rem;
+      min-height: var(--row);
+    }
+    .staged .index { display: block; color: #a39da0; font-size: .68rem; }
+    .staged .entry :global(.sign) { display: block; width: clamp(1.35rem, 1.85vw, 1.9rem); height: auto; color: var(--tint); }
+    .staged .entry > :global(.arrow) { color: #aca7a5; width: 1.2rem; transition: transform .55s var(--ease), color .2s; }
+    .staged .kind { margin: 0 0 0 auto; color: var(--soft); font-size: clamp(.73rem, .91vw, .94rem); }
+    .staged h3 {
+      font: 420 clamp(1.2rem, 1.75vw, 1.85rem)/1.12 var(--sans); letter-spacing: -.04em;
+      transition: transform .5s var(--ease), color .25s;
+    }
+    .staged .print, .staged .desc, .staged .action {
+      position: absolute; grid-area: auto; left: 0; width: var(--plate);
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .staged .print { inset-block: 0; }
+    .staged .print::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgb(8 9 14 / .76) 78%, rgb(8 9 14 / .3)); }
+    .staged .print img { object-position: center 36%; height: 100%; object-fit: cover; }
+    .staged .imprint {
+      display: flex; align-items: center; gap: 1rem;
+      position: absolute; left: var(--inset); bottom: 9.5rem; z-index: 1;
+    }
+    .staged .imprint p { font-size: clamp(3.25rem, 5.1vw, 6.5rem); line-height: .9; }
+    .staged .imprint span { color: var(--tint); }
+    .staged .desc, .staged .action {
+      width: calc(var(--plate) - 2 * var(--inset)); left: var(--inset); margin-top: 0;
+      color: var(--paper); font-size: clamp(.9rem, 1.1vw, 1.1rem);
+    }
+    .staged .desc { top: calc(100% - 8.3rem); line-height: 1.42; }
+    .staged .action { bottom: 1.65rem; font-weight: 520; color: var(--tint); }
+    .staged .action :global(.arrow) { width: 1.2rem; transition: transform .35s var(--ease); }
+    .staged .active .print, .staged .active .desc, .staged .active .action { opacity: 1; visibility: visible; pointer-events: auto; }
+    .staged .active .print { z-index: 1; }
+    .staged .active .desc, .staged .active .action { z-index: 2; }
+    .staged .active .index, .staged .active h3, .staged .active .entry > :global(.arrow) { color: var(--tint); }
+    .staged .active h3 { transform: translateX(.34em); }
+    .staged .active .entry > :global(.arrow) { transform: scale(1.14); }
+    .staged .active .entry:hover .action :global(.arrow) { transform: translateX(.25rem); }
+    .staged .record.active { border-color: color-mix(in srgb, var(--tint) 45%, transparent); }
+    .staged .active img { animation: expose .75s var(--ease) both; }
+    .staged .active .imprint, .staged .active .action, .staged .active .desc { animation: develop .6s var(--ease) both; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (max-width: 57.99rem) and (prefers-reduced-motion: no-preference) {
+      .print img { animation: developing linear backwards; animation-timeline: view(); animation-range: entry 0% cover 33%; }
+      @keyframes developing { from { transform: scale(1.23); opacity: .5; } to { transform: none; opacity: 1; } }
+    }
+  }
+  @keyframes expose { from { transform: scale(1.075); opacity: .65; } to { transform: none; opacity: 1; } }
+  @keyframes develop { from { opacity: .28; transform: translateY(.8rem); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .horizon { animation: arc linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+      @keyframes arc { from { transform: scaleX(.12); opacity: .2; } to { transform: none; opacity: 1; } }
+    }
+  }
+</style>
+
+<script>
+  const records = document.querySelector<HTMLOListElement>(".records")!;
+  const rows = [...records.querySelectorAll<HTMLLIElement>(".record")];
+  let highlighted: HTMLLIElement | undefined;
+
+  function activate(row: HTMLLIElement) {
+    if (row === highlighted) return;
+    highlighted?.classList.remove("active");
+    row.classList.add("active");
+    highlighted = row;
+  }
+
+  function followHash() {
+    const row = rows.find(({ id }) => location.hash === "#" + id);
+    if (row) activate(row);
+  }
+
+  rows.forEach((row, index) => {
+    row.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") activate(row);
+    });
+    row.addEventListener("focusin", () => activate(row));
+    row.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const keys: Record<string, number> = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: rows.length - 1 };
+      const next = keys[event.key];
+      if (rows[next]) {
+        event.preventDefault();
+        rows[next].querySelector("a")?.focus();
+      }
+    });
+  });
+  if (rows.length) {
+    activate(rows[0]);
+    followHash();
+    window.addEventListener("hashchange", followHash);
+    records.classList.add("staged");
+  }
+</script>
