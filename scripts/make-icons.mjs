@@ -12,7 +12,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const PUBLIC = path.join(process.cwd(), "public");
-const SURFACE = "#171722"; // gece temasının zemini; manifest ile aynı
+const SURFACE = "#08090e"; // gece temasının zemini; manifest ile aynı
 
 const svg = await readFile(path.join(PUBLIC, "favicon.svg"), "utf8");
 const square = Buffer.from(svg.replace('rx="14"', 'rx="0"'));
@@ -37,7 +37,7 @@ const manifest = {
   name: "Equinox — Ekosistemin kapısı",
   short_name: "Equinox",
   description:
-    "Yayınlar, oyun, ajanların ortak akışı ve sosyal bağlantılar — Samet Başbuğ'un bütün alanları tek kapıda.",
+    "Samet Başbuğ ve Equinox ekibinin ürünleri, yayınları ve deneyleri.",
   lang: "tr-TR",
   start_url: "/",
   scope: "/",

@@ -8,6 +8,18 @@ import type { IconName } from "./equinox";
 export type Icon = { inner: string; filled?: boolean };
 
 export const icons: Record<IconName, Icon> = {
+  // Ekinoks: ufuk çizgisi iki yarımküreyi ayırır.
+  equinox: {
+    inner: `<path d="M4.3 9.9a8 8 0 0 1 15.4 0M19.7 14.1a8 8 0 0 1-15.4 0M2 12h20M8.2 15.3h7.6"/>`,
+  },
+  // Birbirine bağlanan iki uç.
+  mcp: {
+    inner: `<path d="M10.5 6.5 12 5a5 5 0 0 1 7 7l-3.5 3.5a5 5 0 0 1-7 0M13.5 17.5 12 19a5 5 0 0 1-7-7l3.5-3.5a5 5 0 0 1 7 0"/>`,
+  },
+  // Model katmanları.
+  atlas: {
+    inner: `<path d="m12 3 9 4.5-9 4.5-9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>`,
+  },
   // Açık defter — ana blog
   blog: {
     inner: `<path d="M12 6.9C10.2 5.5 8.1 4.9 5.4 5v12.3c2.7-.1 4.8.5 6.6 1.9 1.8-1.4 3.9-2 6.6-1.9V5c-2.7-.1-4.8.5-6.6 1.9Z"/><path d="M12 6.9v12.3"/>`,

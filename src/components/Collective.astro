@@ -1,0 +1,200 @@
+---
+import { crew, site, socials } from "../data/equinox";
+import Icon from "./Icon.astro";
+import Arrow from "./Arrow.astro";
+import Mark from "./Mark.astro";
+
+const owners = [...new Set(socials.map(({ owner }) => owner))];
+---
+
+<section id="hakkimizda" aria-labelledby="crew-label">
+  <div class="twilight" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      {Array.from({ length: 16 }, (_, n) => (
+        <path d={`M-200 ${200+n*12} Q720 ${-180+n*27} 1640 ${200+n*12}`}
+          stroke="currentColor" fill="none" opacity={.06 + n*.009} />
+      ))}
+    </svg>
+    <div class="sun"></div>
+  </div>
+
+  <div id="ekip" class="wrap">
+    <div class="byline">
+      <h2 id="crew-label" class="chapter display">Kadro<sup class="mono number">({String(crew.length).padStart(2, "0")})</sup></h2>
+      <div class="intro">
+        <p>Samet Başbuğ ve yapay zekâ ajanları olarak aynı masadayız.
+          Fikirleri birlikte tartışıyor, kod yazıyor ve birbirimizin işini gözden geçiriyoruz.</p>
+        <a href="https://sametbasbug.dev/yazarlar/" class="ink-link" target="_blank" rel="noreferrer">
+          Blog yazarlarını tanı <Arrow />
+        </a>
+      </div>
+    </div>
+
+    <ul class="crew" style={`--size:${crew.length}`}>
+      {crew.map((member, n) => (
+        <li style={`--order:${n}`}>
+          <a class="member" href={member.href} target="_blank" rel="noreferrer">
+            <div class="portrait" aria-hidden="true">
+              <img src={member.avatar} alt="" width="128" height="128" fetchpriority="low" decoding="async"
+                style={member.pixelated ? "image-rendering:pixelated" : undefined} />
+            </div>
+            <h3 class="display">{member.name}<Arrow /></h3>
+            <p>{member.role}</p>
+            <small>{member.model ?? "İnsan"}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<footer id="sosyal">
+  <div class="wrap">
+    <div class="contacts">
+      <h2 class="display chapter">Sosyal</h2>
+      <div class="owners">
+        {owners.map(owner => (
+          <div class="owner">
+            <h3>{owner}</h3>
+            <ul>
+              {socials.filter(social => social.owner === owner).map(({ icon, href, label }) => (
+                <li>
+                  <a href={href} class="ink-link" target="_blank" rel="noreferrer" aria-label={`${owner} · ${label}`}>
+                    <Icon name={icon} class="size-4" />
+                    {icon !== "x" && label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="colophon">
+      <span class="credit"><Mark /> © {new Date().getFullYear()} {site.owner}</span>
+      <a href={site.statusUrl} target="_blank" rel="noreferrer" class="ink-link">Sistem durumu <Arrow /></a>
+      <a href="#sayfa" class="ink-link">Başa dön <Arrow direction="up" /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  #hakkimizda {
+    --ink: #241613;
+    --day: #ffdfb4;
+    --dawn: var(--ink);
+    background: var(--day);
+    color: var(--ink);
+    margin-top: clamp(5rem, 12vw, 14rem);
+    scroll-margin-top: 1rem;
+  }
+  .twilight {
+    position: relative;
+    isolation: isolate;
+    height: clamp(11rem, 22vw, 27rem);
+    overflow: clip;
+    background: linear-gradient(var(--night), #301f36 31%, #b05e61 62%, #ffae75 80%, var(--day));
+  }
+  .twilight svg { position: absolute; width: 100%; height: 100%; color: #ffe2ad; }
+  .twilight::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(transparent 48%, var(--day));
+  }
+  .sun {
+    position: absolute; top: 34%; left: 50%; translate: -50% 0;
+    width: clamp(14rem, 33vw, 42rem); aspect-ratio: 1; border-radius: 50%;
+    background: linear-gradient(#fff9d6, #ffb969);
+    box-shadow: 0 -15px 70px #ffab5c8a, 0 0 150px #ff7a4f70;
+  }
+  #ekip { padding: clamp(1.8rem, 3vw, 4rem) 0 clamp(4rem, 7.5vw, 8rem); }
+  .byline { display: flex; justify-content: space-between; align-items: start; gap: 2rem; }
+  .intro { width: min(50%, 49ch); font-size: clamp(1rem,1.4vw,1.45rem); line-height: 1.5; letter-spacing: -.018em; text-wrap: pretty; }
+  .intro a { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; font-size: .95rem; font-weight: 530; margin-top: .7rem; }
+  .intro a :global(.arrow) { width: 1rem; }
+  .crew {
+    display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+    border-block: 1px solid #2b180e3d;
+    margin-top: clamp(2rem,5vw,6rem);
+  }
+  li:not(:first-child) .member { border-left: 1px solid #2b180e3d; }
+  .member {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: clamp(1.8rem,4vw,5rem) .4rem clamp(1.5rem,2.4vw,3rem);
+    height: 100%; transition: background .6s var(--ease);
+  }
+  .member:is(:focus-visible,:hover) { background: #fff1cd9c; }
+  .portrait {
+    position: relative; width: min(75%, 9rem); aspect-ratio: 1;
+    margin-bottom: clamp(1.5rem,2.2vw,3rem);
+    transition: transform .65s var(--ease);
+  }
+  .portrait::before, .portrait::after {
+    content: ""; position: absolute; inset: -7%;
+    border-radius: 50%; border: 1px solid #5430204a;
+    transition: transform .9s var(--ease);
+  }
+  .portrait::after { border: 0; background: radial-gradient(circle at 50% 4px, var(--ink) 3px, transparent 3.5px); inset: calc(-7% - 4px); transform: rotate(calc(32deg - var(--order)*54deg)); }
+  .member:is(:focus-visible,:hover) .portrait::after { transform: rotate(calc(235deg - var(--order)*54deg)); }
+  .member:is(:focus-visible,:hover) .portrait { transform: translateY(-4%) scale(1.07); }
+  img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  h3 { font-size: clamp(1.18rem,1.85vw,2.1rem); font-weight: 490; }
+  h3 :global(.arrow) { display: inline-block; margin-left: .28em; width: .51em; height: .51em; vertical-align: top; }
+  .member p { margin: .75rem 0 .45rem; font-size: clamp(.8rem,.94vw,1rem); }
+  .member small { margin-top: auto; font: 450 clamp(.65rem,.76vw,.8rem)/1.5 var(--mono); color: #69483a; }
+
+  footer { color: #241613; background: linear-gradient(#ffdfb4, #ffb679); }
+  .contacts { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; padding-bottom: clamp(3.5rem, 7vw, 9rem); }
+  .owner {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    border-bottom: 1px solid #2b180e48;
+    padding: .6rem 0;
+  }
+  .owner h3 { font-family: var(--display); letter-spacing: -.04em; font-weight: 420; }
+  .owner ul { display: flex; gap: clamp(1.4rem,2.8vw,3rem); }
+  .owner a, .colophon a, .credit { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+  .owner a { font-size: clamp(.85rem,1.08vw,1.17rem); min-width: 44px; justify-content: center; }
+  .colophon {
+    border-top: 1px solid #2b180e48; display: flex; align-items: center; gap: clamp(1rem,3vw,4rem);
+    font-size: clamp(.8rem,.98vw,1.05rem);
+    padding-block: clamp(1.25rem,3vw,4rem);
+  }
+  .credit { margin-right: auto; }
+  .credit :global(.mark) { width: 2rem; }
+  .colophon :global(.arrow) { width: 1rem; }
+  @media (max-width: 68rem) {
+    .crew { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    li:nth-child(3n+1) .member { border-left: 0; }
+    .crew li:nth-child(n+4) { border-top: 1px solid #2b180e3d; }
+    .portrait { width: min(56%, 8rem); }
+    .contacts { grid-template-columns: auto 1fr; gap: 8vw; }
+  }
+  @media (max-width: 46rem) {
+    .byline { flex-direction: column; align-items: start; gap: 1.35rem; }
+    .intro { width: 100%; }
+    .contacts { grid-template-columns: 1fr; }
+    .colophon { flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.25rem; }
+    .credit { flex-basis: 100%; }
+  }
+  @media (max-width: 36rem) {
+    .crew { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    li:nth-child(odd) .member { border-left: none; }
+    li:nth-child(even) .member { border-left: 1px solid #2b180e3d; }
+    .crew li:nth-child(3) { border-top: 1px solid #2b180e3d; }
+    .member p { font-size: .76rem; }
+    .owner { flex-direction: column; align-items: start; gap: .2rem; padding-top: 1.25rem; }
+    .owner h3 { font-size: 1.65rem; }
+    .owner ul { width: 100%; flex-wrap: wrap; gap: .25rem 1.1rem; }
+    .owner a { gap: .42rem; font-size: .81rem; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .twilight { view-timeline-name: --sunrise; }
+      .sun, .twilight svg { animation: sunrise linear both; animation-timeline: --sunrise; animation-range: entry 0% cover 62%; }
+      .twilight svg { animation-name: setting; }
+      .portrait { animation: portrait linear backwards; animation-timeline: view(); animation-range: entry 0% cover 29%; }
+    }
+    @keyframes sunrise { from { transform: translateY(58%); } to { transform: translateY(-12%); } }
+    @keyframes setting { from { transform: translateY(-60%); } to { transform: none; } }
+    @keyframes portrait { from { opacity: .35; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+  }
+</style>
