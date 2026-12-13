@@ -74,6 +74,13 @@
     transform-origin: center 81.25%;
   }
 
+  .threshold__moon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 48% 10% at 50% 62%, #08090e78, #08090e45 65%, transparent);
+  }
+
   .threshold__light {
     position: absolute;
     left: 50%;
@@ -124,25 +131,31 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .threshold[data-awake] picture {
-      animation: sunrise 2.5s cubic-bezier(.2,.6,.2,1) both;
-    }
     .threshold[data-awake] .threshold__moon img {
-      animation: lift 2.5s cubic-bezier(.2,.6,.2,1) both, drift 8s 2.5s ease-in-out infinite alternate;
+      animation: drift 8s ease-in-out infinite alternate;
     }
     .threshold[data-awake] .threshold__light {
-      animation: glint 2.5s cubic-bezier(.2,.6,.2,1) both, pulse 6s 2.5s ease-in-out infinite alternate;
+      animation: pulse 6s ease-in-out infinite alternate;
+    }
+    :global(html:not([data-settled])) .threshold[data-awake] picture {
+      animation: sunrise 1.75s cubic-bezier(.2,.6,.2,1) both;
+    }
+    :global(html:not([data-settled])) .threshold[data-awake] .threshold__moon img {
+      animation: lift 1.75s cubic-bezier(.2,.6,.2,1) both, drift 8s 1.75s ease-in-out infinite alternate;
+    }
+    :global(html:not([data-settled])) .threshold[data-awake] .threshold__light {
+      animation: glint 1.75s cubic-bezier(.2,.6,.2,1) both, pulse 6s 1.75s ease-in-out infinite alternate;
     }
     .threshold[data-awake] .threshold__meteor {
       display: block;
-      animation: crossing 17s 1s linear infinite;
+      animation: crossing 17s -13s linear infinite;
     }
     .threshold[data-awake] .threshold__meteor--east {
-      animation-delay: 8s;
+      animation-delay: -9s;
       animation-duration: 21s;
     }
     .threshold[data-awake]:not([data-playing]) * {
-      animation-play-state: paused;
+      animation-play-state: paused !important;
     }
   }
 
@@ -180,6 +193,7 @@
   const pointer = matchMedia("(hover: hover) and (pointer: fine)");
 
   document.querySelectorAll<HTMLElement>("[data-threshold]").forEach((scene) => {
+    const hero = scene.parentElement!;
     const world = scene.querySelector<HTMLElement>(".threshold__world")!;
     const moon = scene.querySelector<HTMLElement>(".threshold__moon")!;
     const light = scene.querySelector<HTMLElement>(".threshold__light")!;
@@ -195,9 +209,13 @@
     function paint() {
       frame = 0;
       if (measure) {
-        const { top, height } = scene.getBoundingClientRect();
+        const { top, height, width } = scene.getBoundingClientRect();
         const t = Math.max(0, Math.min(1, -top / (.68 * height)));
         progress = t * t * (3 - 2 * t);
+        // Metin her an gölgede kalmalı. Diskin merkezinin gerçek hareketi:
+        // CSS kutusunun %52'si, yani küçük ekranda genişliğe de bağlı.
+        const lift = -progress * .52 * Math.min(width * 1.344, height * .784);
+        hero.style.setProperty("--threshold-lift", `${lift}px`);
         measure = false;
       }
 
@@ -222,7 +240,8 @@
     }
 
     function sync() {
-      playing = visible && !document.hidden && !still.matches && document.documentElement.dataset.paused !== "true";
+      const paused = still.matches || document.documentElement.dataset.paused === "true";
+      playing = visible && !document.hidden && !paused;
       scene.toggleAttribute("data-playing", playing);
       if (playing) {
         scene.setAttribute("data-awake", "");
@@ -230,16 +249,22 @@
       } else {
         cancelAnimationFrame(frame);
         frame = 0;
+        if (paused) {
+          x = y = targetX = targetY = 0;
+          moon.style.transform = world.style.transform = "";
+          light.style.translate = light.style.scale = "";
+          hero.style.removeProperty("--threshold-lift");
+        }
       }
     }
 
-    scene.parentElement?.addEventListener("pointermove", (event) => {
+    hero.addEventListener("pointermove", (event) => {
       if (!playing || !pointer.matches || event.pointerType === "touch") return;
       targetX = event.clientX / window.innerWidth * 2 - 1;
       targetY = event.clientY / window.innerHeight * 2 - 1;
       requestPaint();
     });
-    scene.parentElement?.addEventListener("pointerleave", () => {
+    hero.addEventListener("pointerleave", () => {
       targetX = targetY = 0;
       requestPaint();
     });
