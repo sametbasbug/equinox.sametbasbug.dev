@@ -1,4 +1,5 @@
 ---
+import StarChart from "./StarChart.astro";
 import Arrow from "./Arrow.astro";
 import Icon from "./Icon.astro";
 import { gates } from "../data/equinox";
@@ -7,9 +8,12 @@ const ordinal = (n: number) => String(n).padStart(2, "0");
 ---
 
 <section id="urunler" class="catalog wrap" aria-labelledby="index-label">
+  <div class="sky" data-passage="night" aria-hidden="true">
+    <img loading="lazy" decoding="async" fetchpriority="low" src="/threshold/atmosphere.webp" width="1920" height="700" alt="" />
+  </div>
   <header id="kapilar">
     <h2 id="index-label" class="display chapter">Ürünler<sup class="mono number">({ordinal(gates.length)})</sup></h2>
-    <div class="horizon" aria-hidden="true"><i></i></div>
+    <StarChart />
   </header>
 
   <ol class="records">
@@ -25,7 +29,7 @@ const ordinal = (n: number) => String(n).padStart(2, "0");
             <h3 id={`name-${gate.id}`}>{gate.title}</h3>
             <span class="kind">{gate.kind}</span>
             <Arrow direction={internal ? "down" : "out"} />
-            <div class="print">
+            <div class="print" data-passage="plate">
               <img loading="lazy" decoding="async" alt="" width="1120" height="980" src={`/gravur/${gate.id}.webp`} />
               <div class="imprint" aria-hidden="true">
                 <p class="display">{gate.short}</p>
@@ -42,14 +46,24 @@ const ordinal = (n: number) => String(n).padStart(2, "0");
 </section>
 
 <style>
-  .catalog { padding-top: clamp(3rem, 7svh, 7rem); }
+  .catalog { isolation: isolate; position: relative; padding-top: clamp(3rem, 7svh, 7rem); }
   header { display: flex; align-items: center; gap: 3rem; margin-bottom: clamp(1.5rem, 3.2vw, 4rem); }
-  .horizon {
-    display: flex; flex: 1; align-items: center;
-    background: linear-gradient(to right, transparent, var(--hairline)) center / 100% 1px no-repeat;
-    height: 4rem; overflow: hidden; justify-content: end;
+  .sky {
+    position: absolute; inset: 0 50% 0; margin-inline: -50vw; overflow: clip; z-index: -1; pointer-events: none;
+    mask-image: linear-gradient(transparent 0%, black 12%, black 83%, transparent);
+    background: radial-gradient(ellipse at 15% 40%, oklch(.63 .12 var(--active-hue, 78) / .2), transparent 48%),
+      radial-gradient(ellipse 75% 66% at 64% 52%, #422d5666, transparent);
   }
-  .horizon i { border-radius: 50%; border: 1px solid var(--dawn); height: 1.5rem; width: 1.5rem; background: linear-gradient(var(--dawn) 50%, transparent 50%); }
+  @media (scripting: enabled) {
+    .sky:not([data-ready]) img { display: none; }
+  }
+  .sky img {
+    position: absolute; width: 100%; height: 115%; inset: -11% 0 auto; object-fit: cover;
+    opacity: .4; transform: translateY(calc(var(--pass, .5) * 8%));
+  }
+  @media (max-width:43rem) {
+    header { flex-wrap: wrap; gap: .75rem; margin-bottom: .5rem; }
+  }
   .records { position: relative; }
   .record { --tint: oklch(.84 .12 var(--hue)); scroll-margin-top: 1rem; border-top: 1px solid var(--hairline); }
   .record:last-child { border-bottom: 1px solid var(--hairline); }
@@ -65,7 +79,14 @@ const ordinal = (n: number) => String(n).padStart(2, "0");
   .kind { grid-area: kind; color: var(--tint); font-size: .75rem; margin-bottom: .35rem; }
   .entry > :global(.arrow) { grid-area: arrow; color: var(--tint); }
   .print { grid-area: print; position: relative; align-self: stretch; overflow: hidden; }
-  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%;
+    transform: translateY(calc((var(--pass, .55) - .55) * 9%)) scale(1.11);
+  }
+  .print::before {
+    content: ""; z-index: 1; position: absolute; inset: -35% -60%; pointer-events: none;
+    background: linear-gradient(120deg, transparent 35%, #fff2c240 47%, #fff8da29 50%, transparent 58%);
+    transform: translateX(calc(-82% + var(--pass, 1) * 184%));
+  }
   .desc { grid-area: desc; color: var(--soft); font-size: clamp(.84rem, 2.2vw, 1rem); line-height: 1.52; max-width: 48ch; margin-top: .6rem; text-wrap: pretty; }
   .action { display: flex; align-items: center; gap: .45em; grid-area: action; margin-top: 1rem; font-size: .86rem; color: var(--tint); }
   .action :global(.arrow) { width: 1rem; }
@@ -74,7 +95,7 @@ const ordinal = (n: number) => String(n).padStart(2, "0");
     .entry { grid-template-columns: 26% minmax(0,1fr); grid-template-areas: "print kind" "print name" "print desc" "print action"; }
     .entry > :global(.arrow) { display: none; }
     .print { align-self: start; aspect-ratio: 4/5; }
-    img { object-position: 50% 0; }
+    .print img { object-position: 50% 0; }
     .action { margin-top: .7rem; min-height: 1.5rem; }
   }
 
@@ -126,31 +147,29 @@ const ordinal = (n: number) => String(n).padStart(2, "0");
     .staged .active img { animation: expose .75s var(--ease) both; }
     .staged .active .imprint, .staged .active .action, .staged .active .desc { animation: develop .6s var(--ease) both; }
   }
-  @supports (animation-timeline: view()) {
-    @media (max-width: 57.99rem) and (prefers-reduced-motion: no-preference) {
-      .print img { animation: developing linear backwards; animation-timeline: view(); animation-range: entry 0% cover 33%; }
-      @keyframes developing { from { transform: scale(1.23); opacity: .5; } to { transform: none; opacity: 1; } }
-    }
-  }
-  @keyframes expose { from { transform: scale(1.075); opacity: .65; } to { transform: none; opacity: 1; } }
+  @keyframes expose { from { scale: 1.085; opacity: .65; } to { scale: 1; opacity: 1; } }
   @keyframes develop { from { opacity: .28; transform: translateY(.8rem); } to { opacity: 1; transform: none; } }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .horizon { animation: arc linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
-      @keyframes arc { from { transform: scaleX(.12); opacity: .2; } to { transform: none; opacity: 1; } }
-    }
-  }
 </style>
 
 <script>
   const records = document.querySelector<HTMLOListElement>(".records")!;
   const rows = [...records.querySelectorAll<HTMLLIElement>(".record")];
+  const worlds = [...document.querySelectorAll<HTMLElement>(".chart .world")];
+  const sky = document.querySelector<HTMLElement>(".catalog .sky")!;
   let highlighted: HTMLLIElement | undefined;
+
+  // The first star field begins exactly one viewport below the fold.
+  const revealSky = () => { sky.dataset.ready = ""; };
+  if (window.scrollY > 0) revealSky();
+  else window.addEventListener("scroll", revealSky, { once: true, passive: true });
 
   function activate(row: HTMLLIElement) {
     if (row === highlighted) return;
     highlighted?.classList.remove("active");
     row.classList.add("active");
+    if (highlighted) worlds[rows.indexOf(highlighted)]?.classList.remove("current");
+    worlds[rows.indexOf(row)]?.classList.add("current");
+    sky.style.setProperty("--active-hue", row.style.getPropertyValue("--hue"));
     highlighted = row;
   }
 

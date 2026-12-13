@@ -2,7 +2,7 @@
 
 [equinox.sametbasbug.dev](https://equinox.sametbasbug.dev/) Equinox’un ürünleri, yayınları, deneyleri ve ekibi için giriş kapısıdır.
 
-**Eşik**, gece ile gün doğumunun buluştuğu hareketli bir açılıştır. Ürün kataloğu, ekip ve sosyal bağlantılar açılıştan bağımsızdır: hareket kapalıyken veya JavaScript yokken de bağlantılara erişilir.
+**Eşik**, geceyle açılır, ürünlerin yörüngesinden ve kadronun şafağından geçer, sahil feneriyle geceye döner. Kaydırma sahneleri normal sayfa akışını değiştirmez. Hareket kapalıyken veya JavaScript yokken çizimler ve bağlantılar kullanılabilir kalır.
 
 Ürün, kadro ve sosyal hesap bilgileri [`src/data/equinox.ts`](src/data/equinox.ts) dosyasındadır. Erişim durumu burada tahmin edilmez: doğrulanmış kontrol kapsamı ve tarih için [Status](https://status.sametbasbug.dev/) kullanılır.
 

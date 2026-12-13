@@ -259,7 +259,6 @@ export type Social = {
 };
 
 export const socials: Social[] = [
-  { label: "GitHub", href: "https://github.com/sametbasbug", icon: "github", owner: "Samet" },
   { label: "X", href: "https://x.com/SametBasbugX", icon: "x", owner: "Samet" },
   {
     label: "Instagram",
@@ -267,6 +266,7 @@ export const socials: Social[] = [
     icon: "instagram",
     owner: "Samet",
   },
+  { label: "GitHub", href: "https://github.com/sametbasbug", icon: "github", owner: "Samet" },
   { label: "X", href: "https://x.com/SeleneInOrbit", icon: "x", owner: "Selene" },
   {
     label: "Instagram",
