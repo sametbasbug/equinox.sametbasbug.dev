@@ -1,0 +1,148 @@
+---
+interface Props { scene: "dawn" | "dusk" }
+const { scene } = Astro.props;
+const dawn = scene === "dawn";
+---
+<div class:list={["landscape", scene]} data-passage={scene} aria-hidden="true">
+  <div class="panorama">
+    {dawn ? (
+      <>
+        <img class="stars" loading="lazy" decoding="async" width="1920" height="700" src="/threshold/atmosphere.webp" alt="" />
+        <div class="firmament">
+          <svg class="analemma" viewBox="0 0 1000 1000" fill="none" stroke="currentColor">
+            {Array.from({length:7}, (_,i) => (
+              <circle cx="500" cy="500" r={211+16*i+3*i*i} opacity={.62-.061*i} />
+            ))}
+            <circle cx="500" cy="500" r="344" stroke-dasharray="1 12.5" stroke-width="8"/>
+            <circle cx="500" cy="500" r="240" stroke-dasharray="1 4" stroke-width="5"/>
+            <path d="M500 0V500M100 100L500 500 900 100M0 277L500 500 1000 277" opacity=".65"/>
+            <circle cx="243" cy="243" r="5" fill="currentColor"/>
+            <circle cx="709" cy="291" r="3.5" fill="currentColor"/>
+            <path d="M500 93l3 14 12 2-12 2-3 14-3-14-12-2 12-2Z" fill="currentColor"/>
+          </svg>
+          <div class="sun"></div>
+        </div>
+        <img class="far" loading="lazy" decoding="async" width="1920" height="700" src="/threshold/summits.webp" alt="" />
+        <div class="flare"></div>
+        <img class="near" loading="lazy" decoding="async" width="1920" height="700" src="/threshold/valley.webp" alt="" />
+      </>
+    ) : (
+      <>
+        <div class="west">
+          <div class="sun"></div>
+          <div class="transit"></div>
+        </div>
+        <svg class="flock" width="215" height="110" viewBox="0 0 215 110" fill="none" stroke="#582f38" stroke-width="2" stroke-linecap="round">
+          <path d="M4 69q10-3 17 6 2-11 16-12M48 35q9 2 12 10 7-7 15-6M81 82q9-4 15 3 2-8 11-11M111 23q7-2 12 3 2-7 10-9M173 48q5-1 9 6 5-6 10-5"/>
+        </svg>
+        <img class="sea" loading="lazy" decoding="async" width="1920" height="700" src="/threshold/sea.webp" alt="" />
+        <div class="glimmer"></div>
+        <div class="shore">
+          <img class="headland" loading="lazy" decoding="async" width="1920" height="700" src="/threshold/headland.webp" alt="" />
+          <div class="tower">
+            <div class="ray"></div>
+            <svg class="beacon" width="100" height="240" viewBox="0 0 100 240" fill="#171322">
+              <path d="M48 6h4v30h-4zM18 55l32-24 32 24zM21 54h58v5H21zM25 55h5v27h-5zm45 0h5v27h-5zM13 81h74l-5 9H18zM29 88h42l17 152H12z"/>
+              <path d="M30 91h13l-5 141H16Z" fill="#934846"/>
+              <path d="M22 150h56l3 20H20Z" fill="#3d2536"/>
+              <path d="M47 116v12m3 60v14" stroke="#ffd999" stroke-width="5"/>
+              <path d="M11 82V70h78v12M18 70v12M82 70v12" fill="none" stroke="#171322" stroke-width="2"/>
+              <path d="M30 59h40v22H30z" fill="#fff5c4"/>
+            </svg>
+            <div class="lamp"></div>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .landscape {
+    --pass: .84;
+    position: relative;
+    overflow: clip;
+    pointer-events: none;
+    isolation: isolate;
+  }
+  .panorama { position: absolute; left: 50%; translate: -50% 0; width: max(100%, 44rem); height: 100%; }
+  .landscape img, .shore { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Keep distant planes out of the browser's generous native preload
+     window. Without scripting the normal images are always available. */
+  @media (scripting: enabled) {
+    .landscape:not([data-ready]) img { display: none; }
+  }
+  .dawn {
+    height: clamp(20rem, 37vw, 48rem);
+    background: radial-gradient(ellipse 55% 49% at 50% 57%, #ffda8e, #ffad6844 50%, transparent 86%),
+      linear-gradient(var(--night) 2%, #281e39 25%, #99576a 47%, #ffaf7e 73%, var(--day));
+  }
+  .dawn::after, .dusk::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(var(--night), transparent 12%, transparent 71%, var(--day) 100%);
+  }
+  .stars { opacity: .8; mask-image: linear-gradient(transparent 0%, black 17%, transparent 52%); transform: translateY(calc(-9% * var(--pass))); }
+  .firmament, .west {
+    position: absolute; left: 50%; top: 60%; translate: -50% -50%;
+    height: 63%; aspect-ratio: 1;
+    transform: translateY(calc((.63 - var(--pass)) * 84%));
+  }
+  .analemma {
+    position: absolute; inset: -75%; width: 250%; max-width: none; height: 250%;
+    color: #fff1c1; opacity: .69;
+    transform: rotate(calc((var(--pass) - .8) * 42deg));
+  }
+  .sun {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(#ffffe8, #ffdd8a 60%, #ff9362);
+    box-shadow: 0 0 50px #ffcf7461, 0 0 100px #ffae507d;
+  }
+  .far { transform: translateY(calc(9% * (var(--pass) - .8))); }
+  .near { transform: translateY(calc(18% * (var(--pass) - .83))); }
+  .flare {
+    position: absolute; inset: 53% 14% 44%;
+    background: radial-gradient(ellipse closest-side, #fffed9 9%, #fffac0a6 38%, transparent);
+    transform: scaleX(calc(.2 + var(--pass)));
+  }
+  .dusk {
+    height: clamp(18rem, 32vw, 42rem);
+    --pass: 1;
+    background: radial-gradient(ellipse 55% 39% at 39% 51%, #ffea9a, transparent 95%),
+      linear-gradient(#ffbe85, #f18663 44%, #ffbf7c 60%, var(--night) 80%);
+  }
+  .dusk::after { background: linear-gradient(#ffbe85, transparent 13%, transparent 81%, var(--night)); }
+  .west {
+    left: 39%; top: 54%; height: 59%;
+    transform: translateY(calc((var(--pass) - .92) * 40%));
+  }
+  .transit {
+    position: absolute; width: 20%; aspect-ratio: 1; border-radius: 50%;
+    left: 12%; top: 24%;
+    background: radial-gradient(circle at 62% 32%, #572c36 24%, #ad4441 83%, #fcc187 98%);
+    transform: translate(calc(250% * (1 - var(--pass))), calc(-73% * (1 - var(--pass))));
+  }
+  .flock {
+    position: absolute; left: 46%; top: 18%; width: 11%; height: auto;
+    transform: translate(calc(var(--pass) * 70%), calc(-47% * var(--pass))) scale(calc(.65 + var(--pass) * .35));
+  }
+  .glimmer {
+    position: absolute; left: 39%; top: 53.4%; translate: -50% 0; width: 15%; height: 44%;
+    background: radial-gradient(ellipse 40% 74% at 50% 0%, #fffddfa1, transparent);
+    transform: scaleX(calc(.42 + var(--pass)));
+  }
+  .shore { transform: translateY(calc((1 - var(--pass)) * -8%)); }
+  .tower { position: absolute; height: 36%; left: 72%; bottom: 43%; translate: -50% 0; aspect-ratio: 100 / 240; }
+  .beacon { width: 100%; height: 100%; }
+  .lamp {
+    position: absolute; left: 50%; top: 29%; translate: -50% -50%; width: 260%; aspect-ratio: 1;
+    background: radial-gradient(ellipse 50% 2% at center, #fffdf2, #fff2c678 42%, transparent),
+      radial-gradient(circle closest-side, #fffef2 3%, #ffe382 8%, #ff8e475e 24%, transparent 77%);
+  }
+  .ray {
+    position: absolute; top: 29%; right: 50%; width: 55vw; min-width: 24rem;
+    aspect-ratio: 4; translate: 0 -50%; transform-origin: right;
+    background: linear-gradient(90deg, transparent, #ffed9952 50%, #fff7c8bd);
+    clip-path: polygon(0 4%, 100% 49%, 100% 51%, 0 96%);
+    transform: rotate(calc(-15deg + 29deg * var(--pass)));
+  }
+</style>

@@ -63,6 +63,7 @@ const agents = numberWord(crew.length - humans).toLocaleLowerCase("tr");
 </Base>
 
 <style>
+  main { overflow-x: clip; }
   .hero {
     isolation: isolate;
     position: relative;
@@ -176,9 +177,11 @@ const agents = numberWord(crew.length - humans).toLocaleLowerCase("tr");
 </style>
 
 <script>
+  import "../scripts/passage";
+
   const root = document.documentElement;
   root.dataset.live = "true";
-  const control = document.querySelector<HTMLButtonElement>("#motion")!;
+  const controls = document.querySelectorAll<HTMLButtonElement>("#motion, [data-motion]");
   const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
   const clock = document.querySelector<HTMLElement>(".clock")!;
   const time = clock.querySelector("time")!;
@@ -188,10 +191,12 @@ const agents = numberWord(crew.length - humans).toLocaleLowerCase("tr");
   let timer: number | undefined;
   const sync = () => {
     const paused = root.dataset.paused === "true" || prefersStill.matches;
-    control.hidden = prefersStill.matches;
     const label = paused ? "Hareketi başlat" : "Hareketi durdur";
-    control.setAttribute("aria-label", label);
-    control.querySelector("span")!.textContent = label;
+    for (const control of controls) {
+      control.hidden = prefersStill.matches;
+      control.setAttribute("aria-label", label);
+      control.querySelector("span")!.textContent = label;
+    }
     clearInterval(timer);
     clock.hidden = paused;
     if (!paused && !document.hidden) {
@@ -204,13 +209,14 @@ const agents = numberWord(crew.length - humans).toLocaleLowerCase("tr");
     }
     document.dispatchEvent(new CustomEvent("equinox:motion", { detail: { paused } }));
   };
-  control.addEventListener("click", () => {
+  const toggleMotion = () => {
     root.dataset.settled = "true";
     if (root.dataset.paused) delete root.dataset.paused;
     else root.dataset.paused = "true";
     try { localStorage.setItem("equinox:paused", root.dataset.paused ?? "false"); } catch {}
     sync();
-  });
+  };
+  controls.forEach(control => control.addEventListener("click", toggleMotion));
   prefersStill.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   sync();

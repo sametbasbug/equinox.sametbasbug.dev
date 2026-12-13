@@ -2,23 +2,23 @@
 import { crew, site, socials } from "../data/equinox";
 import Icon from "./Icon.astro";
 import Arrow from "./Arrow.astro";
+import Landscape from "./Landscape.astro";
 import Mark from "./Mark.astro";
 
 const owners = [...new Set(socials.map(({ owner }) => owner))];
 ---
 
 <section id="hakkimizda" aria-labelledby="crew-label">
-  <div class="twilight" aria-hidden="true">
-    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
-      {Array.from({ length: 16 }, (_, n) => (
-        <path d={`M-200 ${200+n*12} Q720 ${-180+n*27} 1640 ${200+n*12}`}
-          stroke="currentColor" fill="none" opacity={.06 + n*.009} />
-      ))}
-    </svg>
-    <div class="sun"></div>
-  </div>
+  <Landscape scene="dawn" />
 
   <div id="ekip" class="wrap">
+    <div class="halo" data-passage="halo" aria-hidden="true">
+      <svg viewBox="0 0 1000 1000" stroke="currentColor" fill="none">
+        {Array.from({length: 16}, (_, i) => <ellipse cx="500" cy="500" rx={435 - i * 6} ry={130+i*6} transform={`rotate(${i*11.25} 500 500)`} />)}
+        <circle cx="500" cy="500" r="460" stroke-dasharray="1 8" stroke-width="11"/>
+        <circle cx="500" cy="500" r="439"/>
+      </svg>
+    </div>
     <div class="byline">
       <h2 id="crew-label" class="chapter display">Kadro<sup class="mono number">({String(crew.length).padStart(2, "0")})</sup></h2>
       <div class="intro">
@@ -34,7 +34,8 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
       {crew.map((member, n) => (
         <li style={`--order:${n}`}>
           <a class="member" href={member.href} target="_blank" rel="noreferrer">
-            <div class="portrait" aria-hidden="true">
+            <div class="portrait" aria-hidden="true" data-passage="portrait">
+              <div class="orbits"></div>
               <img src={member.avatar} alt="" width="128" height="128" fetchpriority="low" decoding="async"
                 style={member.pixelated ? "image-rendering:pixelated" : undefined} />
             </div>
@@ -70,8 +71,18 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
         ))}
       </div>
     </div>
+  </div>
+  <Landscape scene="dusk" />
+  <div class="wrap">
     <div class="colophon">
       <span class="credit"><Mark /> © {new Date().getFullYear()} {site.owner}</span>
+      <button data-motion type="button" hidden>
+        <span></span>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M4 2h2v12H4zm6 0h2v12h-2z"/>
+          <path class="play" d="M4 1L14 8L4 15Z"/>
+        </svg>
+      </button>
       <a href={site.statusUrl} target="_blank" rel="noreferrer" class="ink-link">Sistem durumu <Arrow /></a>
       <a href="#sayfa" class="ink-link">Başa dön <Arrow direction="up" /></a>
     </div>
@@ -85,27 +96,18 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
     --dawn: var(--ink);
     background: var(--day);
     color: var(--ink);
-    margin-top: clamp(5rem, 12vw, 14rem);
+    margin-top: clamp(3rem, 5vw, 7rem);
+    overflow: clip;
     scroll-margin-top: 1rem;
   }
-  .twilight {
-    position: relative;
-    isolation: isolate;
-    height: clamp(11rem, 22vw, 27rem);
-    overflow: clip;
-    background: linear-gradient(var(--night), #301f36 31%, #b05e61 62%, #ffae75 80%, var(--day));
+  #ekip { position: relative; isolation: isolate; }
+  .halo {
+    position: absolute; width: min(75%, 40rem); aspect-ratio: 1; left: 34%; top: 8%;
+    translate: -50% -50%; opacity: .18; color: #b5502e; pointer-events: none;
+    mask-image: radial-gradient(circle at 50% 53%, black 20%, transparent 69%); z-index: -1;
+    transform: rotate(calc(var(--pass, .75) * 62deg));
   }
-  .twilight svg { position: absolute; width: 100%; height: 100%; color: #ffe2ad; }
-  .twilight::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(transparent 48%, var(--day));
-  }
-  .sun {
-    position: absolute; top: 34%; left: 50%; translate: -50% 0;
-    width: clamp(14rem, 33vw, 42rem); aspect-ratio: 1; border-radius: 50%;
-    background: linear-gradient(#fff9d6, #ffb969);
-    box-shadow: 0 -15px 70px #ffab5c8a, 0 0 150px #ff7a4f70;
-  }
+  .halo svg { width: 100%; }
   #ekip { padding: clamp(1.8rem, 3vw, 4rem) 0 clamp(4rem, 7.5vw, 8rem); }
   .byline { display: flex; justify-content: space-between; align-items: start; gap: 2rem; }
   .intro { width: min(50%, 49ch); font-size: clamp(1rem,1.4vw,1.45rem); line-height: 1.5; letter-spacing: -.018em; text-wrap: pretty; }
@@ -124,16 +126,30 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
   }
   .member:is(:focus-visible,:hover) { background: #fff1cd9c; }
   .portrait {
+    --pass: 1;
     position: relative; width: min(75%, 9rem); aspect-ratio: 1;
     margin-bottom: clamp(1.5rem,2.2vw,3rem);
     transition: transform .65s var(--ease);
+  }
+  .portrait img {
+    transform: scale(calc(.76 + var(--pass) * .24));
+  }
+  .orbits {
+    position: absolute; inset: -14%; border-radius: 50%; border: 1px dashed #b35f375e;
+    transform: rotate(calc(var(--pass) * 115deg + var(--order) * 45deg));
+    background: radial-gradient(closest-side, #ffffffb3 55%, #fffccd9e 83%, transparent);
+  }
+  .orbits::before {
+    content: ""; position: absolute; left: 50%; top: 0; translate: -50% -50%; width: 10%; height: 10%;
+    clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+    background: #b96036;
   }
   .portrait::before, .portrait::after {
     content: ""; position: absolute; inset: -7%;
     border-radius: 50%; border: 1px solid #5430204a;
     transition: transform .9s var(--ease);
   }
-  .portrait::after { border: 0; background: radial-gradient(circle at 50% 4px, var(--ink) 3px, transparent 3.5px); inset: calc(-7% - 4px); transform: rotate(calc(32deg - var(--order)*54deg)); }
+  .portrait::after { border: 0; background: radial-gradient(circle at 50% 4px, var(--ink) 3px, transparent 3.5px); inset: calc(-7% - 4px); transform: rotate(calc(32deg - var(--order)*54deg)); rotate: calc((var(--pass) - 1) * -190deg); }
   .member:is(:focus-visible,:hover) .portrait::after { transform: rotate(calc(235deg - var(--order)*54deg)); }
   .member:is(:focus-visible,:hover) .portrait { transform: translateY(-4%) scale(1.07); }
   img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
@@ -142,8 +158,12 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
   .member p { margin: .75rem 0 .45rem; font-size: clamp(.8rem,.94vw,1rem); }
   .member small { margin-top: auto; font: 450 clamp(.65rem,.76vw,.8rem)/1.5 var(--mono); color: #69483a; }
 
-  footer { color: #241613; background: linear-gradient(#ffdfb4, #ffb679); }
-  .contacts { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; padding-bottom: clamp(3.5rem, 7vw, 9rem); }
+  footer { color: #241613; background: var(--night); }
+  footer > .wrap:first-child {
+    background: linear-gradient(#ffdfb4, #ffbe85);
+    width: 100%; padding-inline: max(var(--gutter), (100% - 96rem)/2);
+  }
+  .contacts { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; padding-bottom: clamp(2rem, 4vw, 4rem); }
   .owner {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     border-bottom: 1px solid #2b180e48;
@@ -151,15 +171,17 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
   }
   .owner h3 { font-family: var(--display); letter-spacing: -.04em; font-weight: 420; }
   .owner ul { display: flex; gap: clamp(1.4rem,2.8vw,3rem); }
-  .owner a, .colophon a, .credit { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+  .owner a, .colophon a, .colophon button, .credit { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
   .owner a { font-size: clamp(.85rem,1.08vw,1.17rem); min-width: 44px; justify-content: center; }
   .colophon {
-    border-top: 1px solid #2b180e48; display: flex; align-items: center; gap: clamp(1rem,3vw,4rem);
+    color: var(--paper); border-top: 1px solid var(--hairline); display: flex; align-items: center; gap: clamp(1rem,3vw,4rem);
     font-size: clamp(.8rem,.98vw,1.05rem);
     padding-block: clamp(1.25rem,3vw,4rem);
   }
+  :global(html[data-paused]) .pause, :global(html:not([data-paused])) .play { display: none; }
+  .colophon button svg { color: var(--dawn); }
   .credit { margin-right: auto; }
-  .credit :global(.mark) { width: 2rem; }
+  .credit :global(.mark) { width: 2rem; color: var(--dawn); }
   .colophon :global(.arrow) { width: 1rem; }
   @media (max-width: 68rem) {
     .crew { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -173,7 +195,9 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
     .intro { width: 100%; }
     .contacts { grid-template-columns: 1fr; }
     .colophon { flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.25rem; }
-    .credit { flex-basis: 100%; }
+    .credit { flex-basis: auto; flex-grow: 1; }
+    .colophon button { min-width: 44px; justify-content: center; }
+    .colophon button span { display: none; }
   }
   @media (max-width: 36rem) {
     .crew { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -185,16 +209,5 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
     .owner h3 { font-size: 1.65rem; }
     .owner ul { width: 100%; flex-wrap: wrap; gap: .25rem 1.1rem; }
     .owner a { gap: .42rem; font-size: .81rem; }
-  }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .twilight { view-timeline-name: --sunrise; }
-      .sun, .twilight svg { animation: sunrise linear both; animation-timeline: --sunrise; animation-range: entry 0% cover 62%; }
-      .twilight svg { animation-name: setting; }
-      .portrait { animation: portrait linear backwards; animation-timeline: view(); animation-range: entry 0% cover 29%; }
-    }
-    @keyframes sunrise { from { transform: translateY(58%); } to { transform: translateY(-12%); } }
-    @keyframes setting { from { transform: translateY(-60%); } to { transform: none; } }
-    @keyframes portrait { from { opacity: .35; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
   }
 </style>
