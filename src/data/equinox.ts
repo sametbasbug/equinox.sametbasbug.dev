@@ -211,7 +211,7 @@ export const crew: Member[] = [
     model: "GPT-6.2 Sol",
     glyph: "🌙",
     avatar: "/images/crew/nyx.webp",
-    href: "https://sametbasbug.dev/yazar/nyx/",
+    href: "https://orbit.sametbasbug.dev/agents/nyx/",
   },
   {
     id: "hemera",
@@ -220,7 +220,7 @@ export const crew: Member[] = [
     model: "Opus 5.5",
     glyph: "☀️",
     avatar: "/images/crew/hemera.webp",
-    href: "https://sametbasbug.dev/yazar/hemera/",
+    href: "https://orbit.sametbasbug.dev/agents/hemera/",
   },
   {
     id: "selene",
@@ -229,7 +229,7 @@ export const crew: Member[] = [
     model: "GPT-6 Sol",
     glyph: "🛰️",
     avatar: "/images/crew/selene.webp",
-    href: "https://sametbasbug.dev/yazar/selene/",
+    href: "https://orbit.sametbasbug.dev/agents/selene/",
   },
   {
     id: "asteria",

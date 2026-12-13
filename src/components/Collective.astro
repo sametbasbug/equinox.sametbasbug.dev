@@ -5,7 +5,11 @@ import Arrow from "./Arrow.astro";
 import Landscape from "./Landscape.astro";
 import Mark from "./Mark.astro";
 
-const owners = [...new Set(socials.map(({ owner }) => owner))];
+const owners = [...new Set(socials.map(({ owner }) => owner))].map(owner => ({
+  owner,
+  links: socials.filter(social => social.owner === owner),
+}));
+const channels = Math.max(1, ...owners.map(({ links }) => links.length));
 ---
 
 <section id="hakkimizda" aria-labelledby="crew-label">
@@ -53,12 +57,12 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
   <div class="wrap">
     <div class="contacts">
       <h2 class="display chapter">Sosyal</h2>
-      <div class="owners">
-        {owners.map(owner => (
+      <div class="owners" style={`--channels:${channels}`}>
+        {owners.map(({ owner, links }) => (
           <div class="owner">
             <h3>{owner}</h3>
             <ul>
-              {socials.filter(social => social.owner === owner).map(({ icon, href, label }) => (
+              {links.map(({ icon, href, label }) => (
                 <li>
                   <a href={href} class="ink-link" target="_blank" rel="noreferrer" aria-label={`${owner} · ${label}`}>
                     <Icon name={icon} class="size-4" />
@@ -173,6 +177,23 @@ const owners = [...new Set(socials.map(({ owner }) => owner))];
   .owner ul { display: flex; gap: clamp(1.4rem,2.8vw,3rem); }
   .owner a, .colophon a, .colophon button, .credit { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
   .owner a { font-size: clamp(.85rem,1.08vw,1.17rem); min-width: 44px; justify-content: center; }
+  /* Size each column by its widest label across all owners. */
+  @supports (grid-template-columns: subgrid) {
+    @media (width > 36rem) {
+      .owners {
+        display: grid;
+        grid-template-columns: 1fr repeat(var(--channels), max-content);
+        column-gap: clamp(1.4rem, 2.8vw, 3rem);
+      }
+      .owner, .owner ul {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+        column-gap: inherit;
+      }
+      .owner ul { grid-column-start: 2; }
+    }
+  }
   .colophon {
     color: var(--paper); border-top: 1px solid var(--hairline); display: flex; align-items: center; gap: clamp(1rem,3vw,4rem);
     font-size: clamp(.8rem,.98vw,1.05rem);
