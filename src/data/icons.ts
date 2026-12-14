@@ -46,9 +46,9 @@ export const icons: Record<IconName, Icon> = {
   rota: {
     inner: `<path d="M6.4 10.9 7.5 5.6l4.1 3.8h1.1l3.8-3.8 1.1 5.3"/><rect x="5.6" y="9.4" width="12.8" height="10.1" rx="5"/><path d="M9.8 13.1v1.6M14.2 13.1v1.6"/>`,
   },
-  // Yayılan sinyal — Signal Drift
-  signal: {
-    inner: `<circle cx="12" cy="12" r="2"/><path d="M8.4 8.4a5.1 5.1 0 0 0 0 7.2M15.6 15.6a5.1 5.1 0 0 0 0-7.2"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 18.4a9 9 0 0 0 0-12.8"/>`,
+  // Raylı hat — Arayaka
+  arayaka: {
+    inner: `<rect x="5" y="3.5" width="14" height="13.5" rx="3.5"/><path d="M5 10.5h14M12 4v6.5m-4 7-2 3m10-3 2 3m-10-6.8h.5m7 0h.5"/>`,
   },
   // Nabız çizgisi — durum panosu
   status: {

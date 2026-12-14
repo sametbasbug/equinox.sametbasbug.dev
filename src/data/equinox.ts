@@ -20,7 +20,7 @@ export type IconName =
   | "local"
   | "capture"
   | "rota"
-  | "signal"
+  | "arayaka"
   | "atlas"
   | "status"
   | "github"
@@ -153,15 +153,15 @@ export const gates: Gate[] = [
   },
   {
     id: "play",
-    title: "Signal Drift",
-    short: "Drift",
+    title: "Arayaka: Kayıp Hat",
+    short: "Arayaka",
     domain: "play.sametbasbug.dev",
     href: "https://play.sametbasbug.dev/",
     action: "Oyuna başla",
     kind: "Oyun",
     description:
-      "Her gün bir kriz, üç karar. Nyx, Hemera ya da Asteria ile uzay istasyonunu 12 gün ayakta tut.",
-    icon: "signal",
+      "Geleceğin Arayaka’sında Açık Hat ekibinden birini seç, çatıları aş ve şehrin raylarını yeniden aç.",
+    icon: "arayaka",
     hue: 150,
     badge: "Açık alfa",
   },
