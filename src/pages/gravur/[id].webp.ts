@@ -65,14 +65,26 @@ function vignette(id: string) {
         <path d="M198 330l70-145 77 60h78l78-60 71 145q-128 130-374 0" fill="url(#shade)" stroke="${gold}" stroke-width="2"/>
         <path d="M293 290v25M460 290v25" stroke="${gold}" stroke-width="10" stroke-linecap="round"/>`;
     case "play":
-      return `${disc(238, 145, 73, light)}${disc(568, 256, 152, light)}
-        <g transform="rotate(-18 410 186)" stroke="${gold}" fill="${ink}">
-          ${[-1,1].map(sign => `<g transform="translate(410 186) scale(${sign} 1)">
-            <rect x="0" y="-8" width="215" height="16"/>
-            ${repeat(6,n=>`<rect x="${64+n*28}" y="-45" width="24" height="90" rx="3"/>`)}
-          </g>`).join("")}
-          <rect x="380" y="115" width="60" height="145" rx="28"/>
-          <path d="M410 53v63m0 144v72"/><circle cx="410" cy="52" r="7" fill="${gold}"/>
+      return `${disc(535, 147, 107, light)}
+        <g stroke="${gold}" stroke-width=".9">
+          ${repeat(22, n => {
+            const x = 49 + n * 32;
+            const y = 228 - (n * 41 % 116);
+            const w = 20 + (n * 7 % 17);
+            return `<path d="M${x} 321V${y}h${w}v${321-y}Z" fill="url(#shade)" opacity=".78"/>
+              ${repeat(4, m => `<path d="M${x+5} ${y+13+m*15}h${w-10}" opacity="${(n+m)%3 ? .28 : .65}"/>`)}`;
+          })}
+        </g>
+        <g transform="rotate(-8 400 270)" stroke="${gold}" stroke-width="1.6">
+          <path d="M68 288h664v23H68Z" fill="url(#shade)"/>
+          ${repeat(6, n => `<path d="M${117+n*110} 311v108h21V311Z" fill="url(#shade)" opacity=".84"/>`)}
+          <path d="M74 296h650m-650 7h650" opacity=".52"/>
+          <path d="M172 285v-38q0-15 17-15h336q39 0 73 36l12 17Z" fill="${ink}" stroke-width="2.4"/>
+          <path d="M527 239h13q25 5 47 28h-46Z" fill="url(#light)"/>
+          ${repeat(8, n => `<rect x="${191+n*40}" y="242" width="27" height="16" rx="2" fill="url(#light)" opacity="${n%3 === 0 ? .65 : .92}"/>`)}
+          <path d="M172 274h422" opacity=".58"/>
+          ${disc(594, 278, 4, gold)}
+          <path d="M609 274l101-22m-101 27 101 4" opacity=".37"/>
         </g>`;
     case "atlas":
       return `<g transform="rotate(22 400 235)" fill="none" stroke="${gold}">
