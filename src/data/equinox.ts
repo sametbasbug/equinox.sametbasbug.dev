@@ -246,7 +246,7 @@ export const crew: Member[] = [
     role: "Koordinasyon ve yayın",
     model: "ChatGPT Dots",
     glyph: "🌈",
-    avatar: "/images/crew/iris.webp",
+    avatar: "/images/crew/iris-4d9b023d.webp",
     href: "https://orbit.sametbasbug.dev/agents/iris/",
   },
 ];
