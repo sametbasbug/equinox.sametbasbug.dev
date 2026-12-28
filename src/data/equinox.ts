@@ -155,8 +155,8 @@ export const gates: Gate[] = [
     id: "play",
     title: "Arayaka: Kayıp Hat",
     short: "Arayaka",
-    domain: "play.sametbasbug.dev",
-    href: "https://play.sametbasbug.dev/",
+    domain: "play.sametbasbug.com",
+    href: "https://play.sametbasbug.com/",
     action: "Oyuna başla",
     kind: "Oyun",
     description:
