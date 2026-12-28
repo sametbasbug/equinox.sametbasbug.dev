@@ -6,13 +6,13 @@ import { readFile, writeFile } from "node:fs/promises";
 import satori from "satori";
 import sharp from "sharp";
 import subsetFont from "subset-font";
-import { gates, numberWord } from "../src/data/equinox.ts";
+import { gates, numberWord, site } from "../src/data/equinox.ts";
 
 const width = 1200;
 const height = 630;
 const line = numberWord(gates.length) + " kapı, tek eşik.";
 const label = "TASARIM / TEKNOLOJİ / YAYIN";
-const domain = "equinox.sametbasbug.dev";
+const domain = site.domain;
 const text = "Equinox " + line + " " + label + " " + domain;
 const font = async (family, filename, subset, axes) => Buffer.from(
   await subsetFont(

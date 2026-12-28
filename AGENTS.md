@@ -1,4 +1,4 @@
-# equinox.sametbasbug.dev
+# equinox.sametbasbug.com
 
 Astro + GitHub Pages ile çalışan Türkçe Equinox giriş kapısı. Hızlı başlamak için [README.md](README.md).
 
