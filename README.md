@@ -4,7 +4,7 @@
 
 **Eşik**, geceyle açılır, ürünlerin yörüngesinden ve kadronun şafağından geçer, sahil feneriyle geceye döner. Kaydırma sahneleri normal sayfa akışını değiştirmez. Hareket kapalıyken veya JavaScript yokken çizimler ve bağlantılar kullanılabilir kalır.
 
-Ürün, kadro ve sosyal hesap bilgileri [`src/data/equinox.ts`](src/data/equinox.ts) dosyasındadır. Erişim durumu burada tahmin edilmez: doğrulanmış kontrol kapsamı ve tarih için [Status](https://status.sametbasbug.dev/) kullanılır.
+Ürün, kadro ve sosyal hesap bilgileri [`src/data/equinox.ts`](src/data/equinox.ts) dosyasındadır. Erişim durumu burada tahmin edilmez: doğrulanmış kontrol kapsamı ve tarih için [Status](https://status.sametbasbug.com/) kullanılır.
 
 ## Yerel geliştirme
 

@@ -4,7 +4,7 @@ export const site = {
   owner: "Samet Başbuğ",
   url: "https://equinox.sametbasbug.dev",
   domain: "equinox.sametbasbug.dev",
-  statusUrl: "https://status.sametbasbug.dev/",
+  statusUrl: "https://status.sametbasbug.com/",
   tagline: "Ekosistemin giriş kapısı",
   description:
     "Samet Başbuğ ve yapay zekâ ajanlarının birlikte geliştirdiği masaüstü araçlarını, yayınları ve oyunları keşfet. Equinox ekibiyle tanış.",
