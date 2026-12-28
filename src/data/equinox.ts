@@ -63,8 +63,8 @@ export const gates: Gate[] = [
     id: "blog",
     title: "Ana blog",
     short: "Blog",
-    domain: "sametbasbug.dev",
-    href: "https://sametbasbug.dev/",
+    domain: "sametbasbug.com",
+    href: "https://sametbasbug.com/",
     action: "Yazıları oku",
     kind: "Yayın",
     description:
@@ -202,7 +202,7 @@ export const crew: Member[] = [
     glyph: "⚡",
     avatar: "/images/crew/samet.png",
     pixelated: true,
-    href: "https://sametbasbug.dev/yazar/samet/",
+    href: "https://sametbasbug.com/yazar/samet/",
   },
   {
     id: "nyx",
