@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://equinox.sametbasbug.dev",
+  site: "https://equinox.sametbasbug.com",
   devToolbar: { enabled: false },
   integrations: [sitemap()],
   vite: {

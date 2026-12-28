@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://equinox.sametbasbug.dev/sitemap-index.xml
+Sitemap: https://equinox.sametbasbug.com/sitemap-index.xml

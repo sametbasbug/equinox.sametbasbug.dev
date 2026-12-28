@@ -2,8 +2,8 @@
 export const site = {
   title: "Equinox",
   owner: "Samet Başbuğ",
-  url: "https://equinox.sametbasbug.dev",
-  domain: "equinox.sametbasbug.dev",
+  url: "https://equinox.sametbasbug.com",
+  domain: "equinox.sametbasbug.com",
   statusUrl: "https://status.sametbasbug.com/",
   tagline: "Ekosistemin giriş kapısı",
   description:

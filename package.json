@@ -1,10 +1,10 @@
 {
   "name": "equinox-hub",
-  "description": "Equinox (equinox.sametbasbug.dev) — Samet Başbuğ'un ekosistemindeki bütün alanların tek kapısı.",
+  "description": "Equinox (equinox.sametbasbug.com) — Samet Başbuğ'un ekosistemindeki bütün alanların tek kapısı.",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "homepage": "https://equinox.sametbasbug.dev",
+  "homepage": "https://equinox.sametbasbug.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/sametbasbug/equinox.sametbasbug.com.git"

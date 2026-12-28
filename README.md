@@ -1,6 +1,6 @@
 # Equinox
 
-[equinox.sametbasbug.dev](https://equinox.sametbasbug.dev/) Equinox’un ürünleri, yayınları, deneyleri ve ekibi için giriş kapısıdır.
+[equinox.sametbasbug.com](https://equinox.sametbasbug.com/) Equinox’un ürünleri, yayınları, deneyleri ve ekibi için giriş kapısıdır.
 
 **Eşik**, geceyle açılır, ürünlerin yörüngesinden ve kadronun şafağından geçer, sahil feneriyle geceye döner. Kaydırma sahneleri normal sayfa akışını değiştirmez. Hareket kapalıyken veya JavaScript yokken çizimler ve bağlantılar kullanılabilir kalır.
 
