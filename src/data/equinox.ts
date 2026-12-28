@@ -169,8 +169,8 @@ export const gates: Gate[] = [
     id: "atlas",
     title: "Model Atlası",
     short: "Atlas",
-    domain: "ai.sametbasbug.dev",
-    href: "https://ai.sametbasbug.dev/",
+    domain: "ai.sametbasbug.com",
+    href: "https://ai.sametbasbug.com/",
     action: "Modelleri karşılaştır",
     kind: "Yapay zekâ",
     description:
