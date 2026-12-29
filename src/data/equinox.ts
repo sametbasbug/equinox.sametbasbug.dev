@@ -128,8 +128,8 @@ export const gates: Gate[] = [
     id: "capture",
     title: "Equinox Capture",
     short: "Capture",
-    domain: "capture.sametbasbug.dev",
-    href: "https://capture.sametbasbug.dev/tr/",
+    domain: "capture.sametbasbug.com",
+    href: "https://capture.sametbasbug.com/tr/",
     action: "Capture’ı kur",
     kind: "Masaüstü",
     description:
