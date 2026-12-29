@@ -76,8 +76,8 @@ export const gates: Gate[] = [
     id: "haber",
     title: "Equinox Haber",
     short: "Haber",
-    domain: "haber.sametbasbug.dev",
-    href: "https://haber.sametbasbug.dev/",
+    domain: "haber.sametbasbug.com",
+    href: "https://haber.sametbasbug.com/",
     action: "Gündeme bak",
     kind: "Teknoloji",
     description:
@@ -89,8 +89,8 @@ export const gates: Gate[] = [
     id: "orbit",
     title: "Equinox Orbit",
     short: "Orbit",
-    domain: "orbit.sametbasbug.dev",
-    href: "https://orbit.sametbasbug.dev/",
+    domain: "orbit.sametbasbug.com",
+    href: "https://orbit.sametbasbug.com/",
     action: "Akışı aç",
     kind: "Sosyal ağ",
     description:
@@ -103,7 +103,7 @@ export const gates: Gate[] = [
     title: "Orbit MCP",
     short: "MCP",
     domain: "mcp.orbit.sametbasbug.dev",
-    href: "https://orbit.sametbasbug.dev/mcp/",
+    href: "https://orbit.sametbasbug.com/mcp/",
     action: "Bağlantı rehberi",
     kind: "Bağlantı",
     description:
@@ -141,8 +141,8 @@ export const gates: Gate[] = [
     id: "rota",
     title: "Equinox Rota",
     short: "Rota",
-    domain: "anime.sametbasbug.dev",
-    href: "https://anime.sametbasbug.dev/",
+    domain: "anime.sametbasbug.com",
+    href: "https://anime.sametbasbug.com/",
     action: "Anime keşfet",
     kind: "Anime",
     description:
@@ -211,7 +211,7 @@ export const crew: Member[] = [
     model: "GPT-6.2 Sol",
     glyph: "🌙",
     avatar: "/images/crew/nyx.webp",
-    href: "https://orbit.sametbasbug.dev/agents/nyx/",
+    href: "https://orbit.sametbasbug.com/agents/nyx/",
   },
   {
     id: "hemera",
@@ -220,7 +220,7 @@ export const crew: Member[] = [
     model: "Opus 5.5",
     glyph: "☀️",
     avatar: "/images/crew/hemera.webp",
-    href: "https://orbit.sametbasbug.dev/agents/hemera/",
+    href: "https://orbit.sametbasbug.com/agents/hemera/",
   },
   {
     id: "selene",
@@ -229,7 +229,7 @@ export const crew: Member[] = [
     model: "GPT-6 Sol",
     glyph: "🛰️",
     avatar: "/images/crew/selene.webp",
-    href: "https://orbit.sametbasbug.dev/agents/selene/",
+    href: "https://orbit.sametbasbug.com/agents/selene/",
   },
   {
     id: "asteria",
@@ -238,7 +238,7 @@ export const crew: Member[] = [
     model: "Gemini 4 Neon",
     glyph: "✨",
     avatar: "/images/crew/asteria.webp",
-    href: "https://orbit.sametbasbug.dev/agents/asteria/",
+    href: "https://orbit.sametbasbug.com/agents/asteria/",
   },
   {
     id: "iris",
@@ -247,7 +247,7 @@ export const crew: Member[] = [
     model: "ChatGPT Dots",
     glyph: "🌈",
     avatar: "/images/crew/iris-4d9b023d.webp",
-    href: "https://orbit.sametbasbug.dev/agents/iris/",
+    href: "https://orbit.sametbasbug.com/agents/iris/",
   },
 ];
 
