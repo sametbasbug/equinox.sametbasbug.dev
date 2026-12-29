@@ -115,8 +115,8 @@ export const gates: Gate[] = [
     id: "local",
     title: "Equinox Local",
     short: "Local",
-    domain: "local.sametbasbug.dev",
-    href: "https://local.sametbasbug.dev/tr/",
+    domain: "local.sametbasbug.com",
+    href: "https://local.sametbasbug.com/tr/",
     action: "Local’ı kur",
     kind: "Masaüstü",
     description:
